@@ -57,7 +57,9 @@ jobs:
         run: |
           sudo pip3 install wheel
           sudo pip3 install --ignore-installed \
-            requests>=2.25.0 \
+            "requests>=2.25.0" \
+            cryptography==42.0.8 \
+            pyopenssl==24.1.0 \
             pdfminer.six \
             lxml \
             google-api-python-client \

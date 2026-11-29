@@ -101,7 +101,7 @@ jobs:
         env:
           MODULES: dub_reporting_base,dub_reporting_carbone,dub_reporting_carbone_demo,dub_reporting_birt,dub_reporting_birt_demo,dub_reporting_ilovepdf,dub_reporting_ilovepdf_documents,dub_reporting_gdrive,dub_reporting_sharepoint,dub_reporting_carbone_gdrive,dub_reporting_carbone_sharepoint,dub_reporting_carbone_printer
         run: |
-          odoo -c odoo.conf -d odoo -i "$MODULES" --without-demo=False --stop-after-init --http-port=0
+          odoo -c odoo.conf -d odoo -i "$MODULES" --stop-after-init --http-port=0
 
       - name: Run tests
         env:

@@ -9,8 +9,11 @@ from odoo.http import (
     content_disposition,
     request,
     route,
+    serialize_exception,
 )
+from odoo.tools import html_escape
 from odoo.tools.safe_eval import safe_eval, time
+from werkzeug.exceptions import InternalServerError
 
 _logger = logging.getLogger(__name__)
 
@@ -104,51 +107,71 @@ class ReportController(ReportController):
     def report_download(self, data, context=None, token=None):
         requestcontent = json.loads(data)
         url, report_type = requestcontent[0], requestcontent[1]
-        if report_type == "carbone":
-            report_name, docids = url.split(
-                "/report/carbone/")[1].split("?")[0].split('/')
-            if docids:
-                # Get report to check if async mode
-                report = request.env["ir.actions.report"]._get_report_from_name(
-                    report_name)
-                report = report.with_context(
-                    self._carbone_request_context({"context": context}))
-
-                # Check if async mode before calling report_routes
-                if report.carbone_rendering_mode == 'async':
-                    # Trigger async render
-                    report._render_carbone(report_name, docids, {})
-                    # Return notification immediately
-                    message = 'Your report "%s" is being generated in background. You will receive it via chat when ready.' % report.name
-                    return request.make_json_response({
-                        'success': True,
-                        'message': message,
-                        'title': 'Report in Background',
-                        'type': 'info',
-                    })
-                
-                # Sync mode - continue with normal flow
-                response = self.report_routes(
-                        report_name,
-                        docids=docids,
-                        converter="carbone",
-                        context=context
-                    )
-
-                # Determine output extension (ZIP for batch zip output with multiple records)
-                ids = [int(x) for x in docids.split(",")] if docids else []
-                output_ext = report.carbone_report_type
-                if len(ids) > 1 and report.carbone_batch_output == 'zip':
-                    output_ext = 'zip'
-
-                # Always expose a meaningful filename (not 'download.pdf')
-                filename = self._carbone_download_filename(
-                    report, docids, output_ext)
-                response.headers["Content-Disposition"] = content_disposition(
-                    filename)
-                return response
-        else:
+        if report_type != "carbone":
             return super().report_download(data, context=context, token=token)
+        try:
+            return self._carbone_report_download(url, context)
+        except Exception as error:
+            # As the standard controller: the error goes in the body as JSON, so the
+            # client shows a UserError with its own message. Left to the HTTP
+            # dispatcher it becomes an HTML error page and the client can only say
+            # that something went wrong.
+            _logger.warning(
+                "Error while generating Carbone report %s", url, exc_info=True)
+            body = {
+                "code": 200,
+                "message": "Odoo Server Error",
+                "data": serialize_exception(error),
+            }
+            response = request.make_response(html_escape(json.dumps(body)))
+            raise InternalServerError(response=response) from error
+
+    def _carbone_report_download(self, url, context):
+        """Carbone report of /report/download: the file, or the notice of an
+        async render."""
+        report_name, docids = url.split(
+            "/report/carbone/")[1].split("?")[0].split('/')
+        if docids:
+            # Get report to check if async mode
+            report = request.env["ir.actions.report"]._get_report_from_name(
+                report_name)
+            report = report.with_context(
+                self._carbone_request_context({"context": context}))
+
+            # Check if async mode before calling report_routes
+            if report.carbone_rendering_mode == 'async':
+                # Trigger async render
+                report._render_carbone(report_name, docids, {})
+                # Return notification immediately
+                message = 'Your report "%s" is being generated in background. You will receive it via chat when ready.' % report.name
+                return request.make_json_response({
+                    'success': True,
+                    'message': message,
+                    'title': 'Report in Background',
+                    'type': 'info',
+                })
+
+            # Sync mode - continue with normal flow
+            response = self.report_routes(
+                    report_name,
+                    docids=docids,
+                    converter="carbone",
+                    context=context
+                )
+
+            # Determine output extension (ZIP for batch zip output with multiple records)
+            ids = [int(x) for x in docids.split(",")] if docids else []
+            output_ext = report.carbone_report_type
+            if len(ids) > 1 and report.carbone_batch_output == 'zip':
+                output_ext = 'zip'
+
+            # Always expose a meaningful filename (not 'download.pdf')
+            filename = self._carbone_download_filename(
+                report, docids, output_ext)
+            response.headers["Content-Disposition"] = content_disposition(
+                filename)
+            return response
+
     
     @route('/carbone/start_async', type='http', auth='user', methods=['POST'], csrf=False)
     def carbone_start_async(self, **kwargs):

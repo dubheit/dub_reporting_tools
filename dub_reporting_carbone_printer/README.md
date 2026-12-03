@@ -41,6 +41,14 @@ downloads the file.
   **Print** button that downloads the report.
 - With multi-thread printers the job runs after the request: success is
   reported before the job runs and a later failure is not shown.
+- Before a file goes to CUPS, the module asks the print server once
+  (Validate-Job: checked, no job created; 10 seconds timeout) whether it
+  accepts the user and password set on the server. When CUPS refuses them the
+  print stops at once with an error, logged as a warning, and the web client
+  offers the download. Without this check the CUPS library retries a refused
+  password without end and the request hangs until the worker is killed. Any
+  other answer, or no answer, lets the print go on as before. The check
+  applies to every report sent to a printer, QWeb ones included.
 - The handler is registered in the `ir.actions.report handlers` registry with
   sequence 5. Any other handler that redirects or substitutes report actions
   must register with a sequence below 5 to run first.

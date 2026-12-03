@@ -62,6 +62,16 @@ msgid "Print"
 msgstr "Stampa"
 
 #. module: dub_reporting_carbone_printer
+#: model:ir.model,name:dub_reporting_carbone_printer.model_printing_printer
+msgid "Printer"
+msgstr "Stampante"
+
+#. module: dub_reporting_carbone_printer
+#: model:ir.model,name:dub_reporting_carbone_printer.model_printing_server
+msgid "Printing server"
+msgstr "Server stampa"
+
+#. module: dub_reporting_carbone_printer
 #. odoo-python
 #: code:addons/dub_reporting_carbone_printer/models/ir_actions_report.py:0
 msgid ""
@@ -79,6 +89,14 @@ msgstr "Azione report"
 #: code:addons/dub_reporting_carbone_printer/static/src/js/carbone_print_handler.esm.js:0
 msgid "Successfully sent to printer!"
 msgstr "Inviato correttamente alla stampante!"
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/printing_server.py:0
+msgid ""
+"The print server %(server)s refused the password of user %(user)s. Update it"
+" in the print server settings."
+msgstr "Il server di stampa %(server)s ha rifiutato la password dell'utente %(user)s. Aggiornala nelle impostazioni del server di stampa."
 
 #. module: dub_reporting_carbone_printer
 #. odoo-javascript

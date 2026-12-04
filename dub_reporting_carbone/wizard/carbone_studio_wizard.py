@@ -57,7 +57,7 @@ class CarboneStudioWizard(models.TransientModel):
                 # Evaluate JSON data expression directly (same as _prepare_render_payload)
                 sample_data = safe_eval(
                     report.carbone_json_data.replace('\n', ''),
-                    {'object': record}
+                    report._carbone_eval_context(record)
                 )
                 _logger.info(f"Studio wizard: sample_data keys={list(sample_data.keys()) if sample_data else 'empty'}")
             except Exception as e:

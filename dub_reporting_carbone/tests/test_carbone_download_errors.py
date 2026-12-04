@@ -60,3 +60,4 @@ class TestCarboneDownloadErrors(HttpCase):
             response = self._download()
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.content, b"%PDF-1.4 report")
+        self.assertIn("Download%20errors.pdf", response.headers["Content-Disposition"])

@@ -10,14 +10,9 @@ from odoo.tools import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
-# Default test token for Carbone API (can be overridden via CARBONE_TEST_API_KEY env var)
-_CARBONE_TEST_TOKEN = (
-    'test_eyJhbGciOiJFUzUxMiIsInR5cCI6IkpXVCJ9'
-    '.eyJpc3MiOiIxMTI5NjQyMjQwODM5NDcxNTEzIiwiYXVkIjoiY2FyYm9uZSIs'
-    'ImV4cCI6MjQwNjM3OTA0OSwiZGF0YSI6eyJ0eXBlIjoidGVzdCJ9fQ'
-    '.AdahaoHKffubKA2DUf1i4CTgTzIx6IsXSqUfWOsmvsE22_NzzO_9JTHNdegjlK8d6vD4q1hmSS99sTpP9HHI_1rr'
-    'ADhlo0K5p5XJI8vQJZpdjGyvsjVvKXkA9WQiQ7PnnFN-FVgOncgzrFVVH8NUCMexFdHBBCY6PH2QgM8mgzpweq-K'
-)
+# The local and mocked tests never reach Carbone: any value works. The live
+# tests read the key from the CARBONE_TEST_API_KEY environment variable.
+_FAKE_CARBONE_TOKEN = 'fake-carbone-token'
 
 
 def _mock_carbone_post(url, **kwargs):
@@ -80,7 +75,7 @@ class TestCarboneReportLocal(TransactionCase):
         if not self.report:
             self.skipTest("Partner Demo Report not found (install with demo data)")
 
-        api_key = os.environ.get('CARBONE_TEST_API_KEY') or _CARBONE_TEST_TOKEN
+        api_key = os.environ.get('CARBONE_TEST_API_KEY') or _FAKE_CARBONE_TOKEN
         self.company = self.env.user.company_id
         self.company.sudo().write({
             'carbone_api_url': 'https://api.carbone.io',
@@ -213,7 +208,7 @@ class TestCarboneReportMockedAPI(TransactionCase):
         self.company = self.env.user.company_id
         self.company.sudo().write({
             'carbone_api_url': 'https://api.carbone.io',
-            'carbone_access_token': _CARBONE_TEST_TOKEN,
+            'carbone_access_token': _FAKE_CARBONE_TOKEN,
         })
         self.env.invalidate_all()
 
@@ -312,7 +307,7 @@ class TestCarboneTemplateLifecycle(TransactionCase):
 
         self.env.user.company_id.sudo().write({
             'carbone_api_url': 'https://api.carbone.io',
-            'carbone_access_token': _CARBONE_TEST_TOKEN,
+            'carbone_access_token': _FAKE_CARBONE_TOKEN,
         })
         self.report.sudo().write({
             'carbone_use_html_template': False,

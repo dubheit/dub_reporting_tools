@@ -113,6 +113,25 @@ on {d.invoice_date_due:formatD(DD/MM/YYYY)}.
 
 Full Carbone syntax reference: [carbone.io/documentation](https://carbone.io/documentation.html).
 
+### Section subtotals
+
+Odoo prints the subtotal of each section of an order or invoice but does
+not store it. In the data expression, `section_subtotal(line)` returns it:
+for a section or a subsection, the sum of the lines inside it; for any
+other line, its own amount. A second argument picks another amount, for
+example `section_subtotal(line, 'price_total')`.
+
+```python
+"lines": [{
+    "name": l.name,
+    "type": l.display_type or 'product',
+    "subtotal": section_subtotal(l),
+} for l in object.order_line],
+```
+
+The *Quote by Section* report of
+[`dub_reporting_carbone_demo`](../dub_reporting_carbone_demo) uses it.
+
 ## Studio integration
 
 If you have a **Carbone Enterprise** licence, the module embeds **Carbone

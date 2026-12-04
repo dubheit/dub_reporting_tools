@@ -13,6 +13,35 @@ from odoo.tools.safe_eval import safe_eval
 
 _logger = logging.getLogger(__name__)
 
+SECTION_TYPES = ("line_section", "line_subsection")
+
+
+def _lines_in_section(section, lines):
+    """Lines of a document inside a section, directly or through one of its
+    subsections, as Odoo groups them in sale and purchase orders and invoices."""
+    return lines.filtered(lambda line: (
+        line.parent_id == section and not line.display_type
+    ) or (
+        section.display_type == "line_section"
+        and line.parent_id.display_type == "line_subsection"
+        and line.parent_id.parent_id == section
+    ))
+
+
+def section_subtotal(line, field="price_subtotal"):
+    """Amount of a sale order, purchase order or invoice line, for the data of
+    a report: for a section or a subsection, the sum of the lines inside it,
+    which Odoo prints in its own reports but does not store."""
+    line.ensure_one()
+    if line.display_type not in SECTION_TYPES:
+        return line[field]
+    if hasattr(line, "_get_section_lines"):
+        lines = line._get_section_lines()
+    else:
+        # purchase.order.line gets _get_section_lines only in 20.0
+        lines = _lines_in_section(line, line.order_id.order_line)
+    return sum(lines.mapped(field))
+
 
 class IrActionsReport(models.Model):
     """Extended report model with Carbone.io integration.
@@ -52,7 +81,9 @@ class IrActionsReport(models.Model):
     carbone_json_data = fields.Text(
         string='Carbone JSON Data',
         help="Python code to prepare JSON data for Carbone rendering. "
-             "Use 'object' variable to access the record."
+             "Use 'object' variable to access the record, and "
+             "section_subtotal(line) for the amount of a section of an "
+             "order or invoice."
     )
 
     # HTML Template (alternative to file upload)
@@ -885,7 +916,7 @@ class IrActionsReport(models.Model):
                 for rec in recordset:
                     item_data = safe_eval(
                         self.carbone_json_data.replace('\n', ''),
-                        {"object": rec}
+                        self._carbone_eval_context(rec)
                     )
                     # Add _filename from print_report_name for batch ZIP naming
                     if self.print_report_name:
@@ -908,7 +939,7 @@ class IrActionsReport(models.Model):
                 # Single record rendering: use data directly
                 data = safe_eval(
                     self.carbone_json_data.replace('\n', ''),
-                    {"object": recordset}
+                    self._carbone_eval_context(recordset)
                 )
                 _logger.debug(f"Single record data prepared")
         except Exception as e:
@@ -950,7 +981,7 @@ class IrActionsReport(models.Model):
             try:
                 complement = safe_eval(
                     self.carbone_complement_data.replace('\n', ''),
-                    {"object": recordset}
+                    self._carbone_eval_context(recordset)
                 )
                 payload['complement'] = complement
             except Exception as e:
@@ -1200,7 +1231,7 @@ class IrActionsReport(models.Model):
                 payload = {
                     'data': safe_eval(
                         self.carbone_json_data.replace('\n', ''),
-                        {"object": record}
+                        self._carbone_eval_context(record)
                     ),
                     'convertTo': self.carbone_report_type,
                 }
@@ -1263,6 +1294,10 @@ class IrActionsReport(models.Model):
                 "Error generating individual reports: %s"
             ) % str(e))
     
+    def _carbone_eval_context(self, record):
+        """Variables of the data and complement expressions of the report."""
+        return {"object": record, "section_subtotal": section_subtotal}
+
     def _render_qweb_pdf_prepare_streams(self, report_ref, data, res_ids=None):
         # Sending an invoice, the portal and the PDF attachments of other
         # modules render through the standard PDF flow, which only knows QWeb.

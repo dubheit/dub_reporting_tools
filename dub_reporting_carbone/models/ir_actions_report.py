@@ -1,13 +1,46 @@
 import base64
+import io
 import json
 import logging
 import time
+from collections import OrderedDict
+
 import requests
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools.pdf import merge_pdf
 from odoo.tools.safe_eval import safe_eval
 
 _logger = logging.getLogger(__name__)
+
+SECTION_TYPES = ("line_section", "line_subsection")
+
+
+def _lines_in_section(section, lines):
+    """Lines of a document inside a section, directly or through one of its
+    subsections, as Odoo groups them in sale and purchase orders and invoices."""
+    return lines.filtered(lambda line: (
+        line.parent_id == section and not line.display_type
+    ) or (
+        section.display_type == "line_section"
+        and line.parent_id.display_type == "line_subsection"
+        and line.parent_id.parent_id == section
+    ))
+
+
+def section_subtotal(line, field="price_subtotal"):
+    """Amount of a sale order, purchase order or invoice line, for the data of
+    a report: for a section or a subsection, the sum of the lines inside it,
+    which Odoo prints in its own reports but does not store."""
+    line.ensure_one()
+    if line.display_type not in SECTION_TYPES:
+        return line[field]
+    if hasattr(line, "_get_section_lines"):
+        lines = line._get_section_lines()
+    else:
+        # purchase.order.line gets _get_section_lines only in 20.0
+        lines = _lines_in_section(line, line.order_id.order_line)
+    return sum(lines.mapped(field))
 
 
 class IrActionsReport(models.Model):
@@ -48,7 +81,9 @@ class IrActionsReport(models.Model):
     carbone_json_data = fields.Text(
         string='Carbone JSON Data',
         help="Python code to prepare JSON data for Carbone rendering. "
-             "Use 'object' variable to access the record."
+             "Use 'object' variable to access the record, and "
+             "section_subtotal(line) for the amount of a section of an "
+             "order or invoice."
     )
 
     # HTML Template (alternative to file upload)
@@ -485,6 +520,17 @@ class IrActionsReport(models.Model):
             result.append((carbone_code, lang.name))
         return result
 
+    def _carbone_output_format(self):
+        """Format Carbone converts the report to.
+
+        The standard PDF flow (sending an invoice, the portal) needs a PDF:
+        there the report is converted to PDF whatever its output format.
+        """
+        self.ensure_one()
+        if self.env.context.get("carbone_force_pdf"):
+            return "pdf"
+        return self.carbone_report_type
+
     def _build_convert_to_options(self):
         """Build the convertTo parameter with format-specific options.
 
@@ -492,7 +538,7 @@ class IrActionsReport(models.Model):
             str or dict: Simple format string or dict with formatName and formatOptions
         """
         self.ensure_one()
-        output_format = self.carbone_report_type
+        output_format = self._carbone_output_format()
         format_options = {}
 
         # PDF Options
@@ -870,7 +916,7 @@ class IrActionsReport(models.Model):
                 for rec in recordset:
                     item_data = safe_eval(
                         self.carbone_json_data.replace('\n', ''),
-                        {"object": rec}
+                        self._carbone_eval_context(rec)
                     )
                     # Add _filename from print_report_name for batch ZIP naming
                     if self.print_report_name:
@@ -893,7 +939,7 @@ class IrActionsReport(models.Model):
                 # Single record rendering: use data directly
                 data = safe_eval(
                     self.carbone_json_data.replace('\n', ''),
-                    {"object": recordset}
+                    self._carbone_eval_context(recordset)
                 )
                 _logger.debug(f"Single record data prepared")
         except Exception as e:
@@ -935,7 +981,7 @@ class IrActionsReport(models.Model):
             try:
                 complement = safe_eval(
                     self.carbone_complement_data.replace('\n', ''),
-                    {"object": recordset}
+                    self._carbone_eval_context(recordset)
                 )
                 payload['complement'] = complement
             except Exception as e:
@@ -1024,8 +1070,9 @@ class IrActionsReport(models.Model):
         company = self.env.company
         report = self._get_report(report_ref)
         
-        # Check if async rendering is enabled
-        if report.carbone_rendering_mode == 'async':
+        # Check if async rendering is enabled. The standard PDF flow needs the
+        # file at once, so it always renders synchronously.
+        if report.carbone_rendering_mode == 'async' and not self.env.context.get("carbone_force_pdf"):
             return report._render_carbone_async(report_ref, docids, data)
         
         _logger.info(f"Starting Carbone report rendering: {report.name}")
@@ -1079,11 +1126,16 @@ class IrActionsReport(models.Model):
             report._log_report_request(record_ids, success=True)
 
             # Determine output format: ZIP for batch zip output, otherwise original format
-            output_format = report.carbone_report_type
+            output_format = report._carbone_output_format()
             if len(recordset) > 1 and report.carbone_batch_output == 'zip':
                 output_format = 'zip'
 
-            return retrieve_response.content, output_format
+            content = retrieve_response.content
+            # Draw full-height vector column rules over the body when configured
+            if output_format == 'pdf' and report.report_overlay:
+                content = report._apply_report_overlay(content)
+
+            return content, output_format
 
         except ValidationError:
             # Re-raise validation errors as-is
@@ -1179,7 +1231,7 @@ class IrActionsReport(models.Model):
                 payload = {
                     'data': safe_eval(
                         self.carbone_json_data.replace('\n', ''),
-                        {"object": record}
+                        self._carbone_eval_context(record)
                     ),
                     'convertTo': self.carbone_report_type,
                 }
@@ -1242,6 +1294,61 @@ class IrActionsReport(models.Model):
                 "Error generating individual reports: %s"
             ) % str(e))
     
+    def _carbone_eval_context(self, record):
+        """Variables of the data and complement expressions of the report."""
+        return {"object": record, "section_subtotal": section_subtotal}
+
+    def _render_qweb_pdf_prepare_streams(self, report_ref, data, res_ids=None):
+        # Sending an invoice, the portal and the PDF attachments of other
+        # modules render through the standard PDF flow, which only knows QWeb.
+        report_sudo = self._get_report(report_ref)
+        if report_sudo.report_type != "carbone":
+            return super()._render_qweb_pdf_prepare_streams(report_ref, data, res_ids=res_ids)
+        return self._carbone_prepare_pdf_streams(report_sudo, res_ids)
+
+    def _carbone_prepare_pdf_streams(self, report_sudo, res_ids):
+        """Streams of the standard PDF flow, rendered by Carbone.
+
+        Same result as _render_qweb_pdf_prepare_streams, one PDF stream per
+        record, so the modules that extend the flow (stored invoice PDF,
+        Factur-X) work on Carbone reports too. Each record is rendered on its
+        own: a batch PDF cannot be split back into records. Saved attachments
+        are reused as in the standard flow.
+        """
+        if not res_ids or len(res_ids) != len(set(res_ids)):
+            # No record, or the same record more than once: a single
+            # document, as in the standard flow
+            if res_ids:
+                pdf_by_id = {
+                    res_id: report_sudo._carbone_render_pdf([res_id])
+                    for res_id in dict.fromkeys(res_ids)
+                }
+                content = merge_pdf([pdf_by_id[res_id] for res_id in res_ids])
+            else:
+                content = report_sudo._carbone_render_pdf([])
+            return {False: {"stream": io.BytesIO(content), "attachment": None}}
+
+        use_attachment = report_sudo.attachment and not self.env.context.get("report_pdf_no_attachment")
+        collected_streams = OrderedDict()
+        for record in self.env[report_sudo.model].browse(res_ids):
+            attachment = report_sudo.retrieve_attachment(record) if use_attachment else None
+            if attachment and report_sudo.attachment_use and attachment.mimetype == "application/pdf":
+                stream = io.BytesIO(attachment.raw)
+            else:
+                stream = io.BytesIO(report_sudo._carbone_render_pdf([record.id]))
+            collected_streams[record.id] = {"stream": stream, "attachment": attachment}
+        return collected_streams
+
+    def _carbone_render_pdf(self, record_ids):
+        """PDF of the records, rendered at once whatever the output format and
+        the rendering mode of the report."""
+        self.ensure_one()
+        # _render_carbone works on the report it is given: the context must
+        # be on that record
+        report = self.with_context(carbone_force_pdf=True)
+        content, __ = report._render_carbone(report, record_ids, {})
+        return content
+
     @api.model
     def _render_carbone_async(self, report_ref, docids, data):
         """Render report asynchronously using Carbone webhook.

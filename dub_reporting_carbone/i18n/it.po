@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20261015\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 15:31+0000\n"
-"PO-Revision-Date: 2026-11-24 15:31+0000\n"
+"POT-Creation-Date: 2026-12-04 10:33+0000\n"
+"PO-Revision-Date: 2026-12-04 10:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -86,7 +86,7 @@ msgstr ""
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__carbone_template_list__origin__api
 msgid "API"
-msgstr "API"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.res_config_settings_view_form_carbone
@@ -160,7 +160,7 @@ msgstr "URL CDN del file JavaScript di Carbone Studio."
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_report_type__csv
 msgid "CSV"
-msgstr "CSV"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_ir_actions_report__carbone_csv_charset
@@ -201,7 +201,7 @@ msgstr ""
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__report_type__carbone
 msgid "Carbone"
-msgstr "Carbone"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -344,7 +344,7 @@ msgstr "Template Server Carbone"
 #: code:addons/dub_reporting_carbone/static/src/xml/carbone_studio.xml:0
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.res_config_settings_view_form_carbone
 msgid "Carbone Studio"
-msgstr "Carbone Studio"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_res_company__carbone_studio_js_url
@@ -373,12 +373,14 @@ msgstr "ID del template Carbone dal caricamento precedente (per la cache)"
 msgid ""
 "Carbone template is not configured for report '%s'. Please upload a template"
 " file or configure an external source."
-msgstr "Il template Carbone non è configurato per il report '%s'. Carica un file template o configura una sorgente esterna."
+msgstr ""
+"Il template Carbone non è configurato per il report '%s'. Carica un file "
+"template o configura una sorgente esterna."
 
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.res_config_settings_view_form_carbone
 msgid "Carbone.io"
-msgstr "Carbone.io"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_res_company__carbone_api_url
@@ -410,7 +412,9 @@ msgstr "Codifica caratteri per l'output CSV."
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_csv_delimiter
 msgid ""
 "Character to delimit text fields in CSV output (default: double quote)."
-msgstr "Carattere che delimita i campi di testo nell'output CSV (predefinito: doppi apici)."
+msgstr ""
+"Carattere che delimita i campi di testo nell'output CSV (predefinito: doppi "
+"apici)."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_csv_separator
@@ -432,7 +436,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_converter__c
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__res_company__carbone_default_converter__c
 msgid "Chromium"
-msgstr "Chromium"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -494,7 +498,7 @@ msgstr ""
 #. module: dub_reporting_carbone
 #: model:ir.model,name:dub_reporting_carbone.model_res_config_settings
 msgid "Config Settings"
-msgstr "Impostazioni"
+msgstr "Impostazioni di configurazione"
 
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.ir_actions_report_view_form_carbone
@@ -540,7 +544,10 @@ msgid ""
 "Converter engine to use for rendering. If not set, uses Carbone default "
 "(LibreOffice). Carbone ICE converts only DOCX and ODT templates to PDF and "
 "needs Carbone 5.14 or later."
-msgstr "Motore di conversione da usare per il rendering. Se non impostato, usa il default di Carbone (LibreOffice). Carbone ICE converte in PDF solo template DOCX e ODT e richiede Carbone 5.14 o successivo."
+msgstr ""
+"Motore di conversione da usare per il rendering. Se non impostato, usa il "
+"default di Carbone (LibreOffice). Carbone ICE converte in PDF solo template "
+"DOCX e ODT e richiede Carbone 5.14 o successivo."
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -836,7 +843,9 @@ msgstr "Template HTML"
 msgid ""
 "HTML template with Carbone placeholders like {d.name}, {d.email}. Use "
 "standard HTML/CSS for formatting."
-msgstr "Template HTML con placeholder Carbone come {d.name}, {d.email}. Usa HTML/CSS standard per la formattazione."
+msgstr ""
+"Template HTML con placeholder Carbone come {d.name}, {d.email}. Usa HTML/CSS"
+" standard per la formattazione."
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -852,7 +861,9 @@ msgstr "Altezza in pixel"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_image_height
 msgid "Height in pixels for image output. Leave empty for default."
-msgstr "Altezza in pixel per l'output immagine. Lascia vuoto per il valore predefinito."
+msgstr ""
+"Altezza in pixel per l'output immagine. Lascia vuoto per il valore "
+"predefinito."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_carbone_async_render__id
@@ -863,7 +874,7 @@ msgstr "Altezza in pixel per l'output immagine. Lascia vuoto per il valore prede
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_res_company__id
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_res_config_settings__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_use_template_cache
@@ -910,7 +921,9 @@ msgstr "Larghezza Immagine"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_pdf_quality
 msgid "Image quality for PDF (1-100). Lower values reduce file size."
-msgstr "Qualità delle immagini nel PDF (1-100). Valori più bassi riducono la dimensione del file."
+msgstr ""
+"Qualità delle immagini nel PDF (1-100). Valori più bassi riducono la "
+"dimensione del file."
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -980,7 +993,10 @@ msgid ""
 "JSON object with translations for multi-language reports. Format: {\"en-"
 "us\": {\"key\": \"value\"}, \"it-it\": {\"key\": \"valore\"}}. If "
 "translation lines are configured below, they take precedence."
-msgstr "Oggetto JSON con le traduzioni per report multilingua. Formato: {\"en-us\": {\"key\": \"value\"}, \"it-it\": {\"key\": \"valore\"}}. Se sotto sono configurate righe di traduzione, hanno la precedenza."
+msgstr ""
+"Oggetto JSON con le traduzioni per report multilingua. Formato: {\"en-us\": "
+"{\"key\": \"value\"}, \"it-it\": {\"key\": \"valore\"}}. Se sotto sono "
+"configurate righe di traduzione, hanno la precedenza."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_carbone_translation__key
@@ -999,7 +1015,9 @@ msgstr "Lingua"
 msgid ""
 "Language code for formatting (numbers, dates, currencies). Languages are "
 "loaded from Odoo installed languages."
-msgstr "Codice lingua per la formattazione (numeri, date, valute). Le lingue sono quelle installate in Odoo."
+msgstr ""
+"Codice lingua per la formattazione (numeri, date, valute). Le lingue sono "
+"quelle installate in Odoo."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_carbone_async_render__write_uid
@@ -1021,7 +1039,7 @@ msgstr "Ultimo Aggiornamento il"
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_converter__l
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__res_company__carbone_default_converter__l
 msgid "LibreOffice"
-msgstr "LibreOffice"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_report_type__odt
@@ -1043,14 +1061,18 @@ msgstr "Report Collegato"
 msgid ""
 "Live template editing with Carbone Studio. Requires a valid Carbone "
 "Enterprise Edition license from CarboneIO SAS."
-msgstr "Modifica dei template dal vivo con Carbone Studio. Richiede una licenza Carbone Enterprise Edition valida di CarboneIO SAS."
+msgstr ""
+"Modifica dei template dal vivo con Carbone Studio. Richiede una licenza "
+"Carbone Enterprise Edition valida di CarboneIO SAS."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_translation_ids
 msgid ""
 "Manage translations using Odoo's standard translation system. Use {t(key)} "
 "tags in the template."
-msgstr "Gestisci le traduzioni con il sistema di traduzione standard di Odoo. Nel template usa i tag {t(key)}."
+msgstr ""
+"Gestisci le traduzioni con il sistema di traduzione standard di Odoo. Nel "
+"template usa i tag {t(key)}."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_ir_actions_report__carbone_pdf_max_resolution
@@ -1060,7 +1082,9 @@ msgstr "Risoluzione Max Immagini"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_pdf_max_resolution
 msgid "Maximum resolution for images in PDF. Lower values reduce file size."
-msgstr "Risoluzione massima delle immagini nel PDF. Valori più bassi riducono la dimensione del file."
+msgstr ""
+"Risoluzione massima delle immagini nel PDF. Valori più bassi riducono la "
+"dimensione del file."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_batch_output__pdf
@@ -1070,12 +1094,12 @@ msgstr "PDF Unificato (file singolo)"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_report_type__xlsx
 msgid "Microsoft Excel (XLSX)"
-msgstr "Microsoft Excel (XLSX)"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_report_type__docx
 msgid "Microsoft Word (DOCX)"
-msgstr "Microsoft Word (DOCX)"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_carbone_async_render__model
@@ -1119,13 +1143,15 @@ msgstr "Nessun file template configurato per questo report."
 msgid ""
 "No template file configured. Upload a template or configure an external "
 "source."
-msgstr "Nessun file template configurato. Carica un template o configura una sorgente esterna."
+msgstr ""
+"Nessun file template configurato. Carica un template o configura una "
+"sorgente esterna."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_converter__o
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__res_company__carbone_default_converter__o
 msgid "OnlyOffice"
-msgstr "OnlyOffice"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.carbone_studio_wizard_view_form
@@ -1172,12 +1198,12 @@ msgstr "Formato di output per il report generato"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_report_type__pdf
 msgid "PDF"
-msgstr "PDF"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_pdf_version__0
 msgid "PDF 1.4"
-msgstr "PDF 1.4"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_pdf_version__1
@@ -1217,12 +1243,13 @@ msgstr "Filigrana PDF"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_pdf_version
 msgid "PDF version for compliance. Use PDF/A for legal archiving."
-msgstr "Versione PDF per la conformità. Usa PDF/A per l'archiviazione a norma."
+msgstr ""
+"Versione PDF per la conformità. Usa PDF/A per l'archiviazione a norma."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_pdf_version__15
 msgid "PDF/A-1b"
-msgstr "PDF/A-1b"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_pdf_version__16
@@ -1314,10 +1341,12 @@ msgstr ""
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_json_data
 msgid ""
 "Python code to prepare JSON data for Carbone rendering. Use 'object' "
-"variable to access the record."
+"variable to access the record, and section_subtotal(line) for the amount of "
+"a section of an order or invoice."
 msgstr ""
 "Codice Python per preparare i dati JSON per il rendering Carbone. Usa la "
-"variabile 'object' per accedere al record."
+"variabile 'object' per accedere al record e section_subtotal(line) per "
+"l'importo di una sezione di un ordine o di una fattura."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_image_quality
@@ -1361,12 +1390,12 @@ msgstr "ID Template Sostituito"
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_carbone_studio_wizard__report_id
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_carbone_translation__report_id
 msgid "Report"
-msgstr "Report"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model:ir.model,name:dub_reporting_carbone.model_ir_actions_report
 msgid "Report Action"
-msgstr "Azione Report"
+msgstr "Azione resoconto"
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -1395,7 +1424,7 @@ msgstr "Generazione report fallita"
 #. odoo-python
 #: code:addons/dub_reporting_carbone/controllers/report.py:0
 msgid "Report in Background"
-msgstr "Report in Background"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -1458,7 +1487,7 @@ msgstr "Stato"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__carbone_template_list__origin__studio
 msgid "Studio"
-msgstr "Studio"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.res_config_settings_view_form_carbone
@@ -1613,9 +1642,9 @@ msgid ""
 "version is uploaded, this one is scheduled for deletion on Carbone if no "
 "other report uses it."
 msgstr ""
-"Versione del template sostituita da una modifica del template o della "
-"cache. Caricata la nuova versione, questa viene programmata per "
-"l'eliminazione su Carbone se nessun altro report la usa."
+"Versione del template sostituita da una modifica del template o della cache."
+" Caricata la nuova versione, questa viene programmata per l'eliminazione su "
+"Carbone se nessun altro report la usa."
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -1665,7 +1694,11 @@ msgid ""
 "rendering method. HTML means the report will be opened directly in your "
 "browser PDF means the report will be rendered using Wkhtmltopdf and "
 "downloaded by the user."
-msgstr "Il tipo di report che verrà renderizzato, ognuno con il proprio metodo di rendering. HTML significa che il report verrà aperto direttamente nel browser. PDF significa che il report verrà renderizzato usando Wkhtmltopdf e scaricato dall'utente."
+msgstr ""
+"Il tipo di report che verrà renderizzato, ognuno con il proprio metodo di "
+"rendering. HTML significa che il report verrà aperto direttamente nel "
+"browser. PDF significa che il report verrà renderizzato usando Wkhtmltopdf e"
+" scaricato dall'utente."
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -1697,12 +1730,18 @@ msgstr "Fuso orario per la formattazione di data/ora nel report"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_carbone_translation__value
 msgid "Translated text. Use the translation icon to add other languages."
-msgstr "Testo tradotto. Usa l'icona di traduzione per aggiungere altre lingue."
+msgstr ""
+"Testo tradotto. Usa l'icona di traduzione per aggiungere altre lingue."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,field_description:dub_reporting_carbone.field_ir_actions_report__carbone_translation_ids
 msgid "Translation Lines"
 msgstr "Righe di traduzione"
+
+#. module: dub_reporting_carbone
+#: model:ir.model.constraint,message:dub_reporting_carbone.constraint_carbone_translation_unique_key_per_report
+msgid "Translation key must be unique per report."
+msgstr "La chiave di traduzione deve essere unica per report."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_carbone_translation__key
@@ -1727,7 +1766,7 @@ msgstr "Traduzioni (i18n)"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_csv_charset__76
 msgid "UTF-8"
-msgstr "UTF-8"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -1876,12 +1915,14 @@ msgstr "Larghezza in pixel"
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_image_width
 msgid "Width in pixels for image output. Leave empty for default."
-msgstr "Larghezza in pixel per l'output immagine. Lascia vuoto per il valore predefinito."
+msgstr ""
+"Larghezza in pixel per l'output immagine. Lascia vuoto per il valore "
+"predefinito."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields.selection,name:dub_reporting_carbone.selection__ir_actions_report__carbone_csv_charset__1
 msgid "Windows-1252"
-msgstr "Windows-1252"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.ir_actions_report_view_form_carbone
@@ -1936,7 +1977,7 @@ msgstr "es. fatture, report"
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.res_config_settings_view_form_carbone
 msgid "https://api.carbone.io"
-msgstr "https://api.carbone.io"
+msgstr ""
 
 #. module: dub_reporting_carbone
 #: model_terms:ir.ui.view,arch_db:dub_reporting_carbone.res_config_settings_view_form_carbone

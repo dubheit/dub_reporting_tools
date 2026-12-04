@@ -13,6 +13,47 @@ from odoo.tools.safe_eval import safe_eval
 
 _logger = logging.getLogger(__name__)
 
+# strftime directives of res.lang formats, as java.text.SimpleDateFormat letters
+JAVA_DATE_DIRECTIVES = {
+    'd': 'dd', 'e': 'd', 'm': 'MM', 'Y': 'yyyy', 'y': 'yy', 'j': 'DDD',
+    'b': 'MMM', 'h': 'MMM', 'B': 'MMMM', 'a': 'EEE', 'A': 'EEEE',
+    'H': 'HH', 'I': 'hh', 'M': 'mm', 'S': 'ss', 'p': 'a',
+}
+
+
+def java_date_pattern(strftime_pattern):
+    """Convert a strftime pattern, such as res.lang.date_format, to a
+    java.text.SimpleDateFormat pattern.
+
+    Java reads every ASCII letter as a field, so the literal text around
+    the directives is quoted: "%d of %B" becomes "dd' of 'MMMM".
+    Unknown directives stay as text.
+    """
+    parts, literal = [], []
+
+    def flush():
+        text = ''.join(literal).replace("'", "''")
+        if any(c.isascii() and c.isalpha() for c in text):
+            text = "'%s'" % text
+        parts.append(text)
+        literal.clear()
+
+    chars = iter(strftime_pattern or '')
+    for char in chars:
+        if char != '%':
+            literal.append(char)
+            continue
+        directive = next(chars, '')
+        if directive in JAVA_DATE_DIRECTIVES:
+            flush()
+            parts.append(JAVA_DATE_DIRECTIVES[directive])
+        elif directive == '%':
+            literal.append('%')
+        else:
+            literal.append('%' + directive)
+    flush()
+    return ''.join(parts)
+
 
 class IrActionsReport(models.Model):
     _inherit = 'ir.actions.report'
@@ -162,6 +203,39 @@ class IrActionsReport(models.Model):
                 params[field] = value
         return params
 
+    @api.model
+    def _get_birt_locale_params(self):
+        """Language and formats sent to BIRT with every render.
+
+        They come from the language of the context, which is the language
+        of the user who prints unless the caller sets another one, e.g.
+        ``with_context(lang=partner.lang)`` for a document that goes to a
+        customer.
+
+        * ``__locale``: the BIRT locale, used by the formats of the
+          template that set no locale of their own and by
+          ``reportContext.getLocale()`` in scripts;
+        * ``thousands_sep`` and ``decimal_point``: the separators of the
+          language, for scripts that format numbers by hand;
+        * ``date_pattern``: the date format of the language, as a
+          java.text.SimpleDateFormat pattern.
+
+        A template reads the last three in ``params[]`` only if it declares
+        them as report parameters; templates that do not are not affected.
+        """
+        code = self.env.lang or self.env.user.lang or 'en_US'
+        lang = self.env['res.lang']._get_data(code=code)
+        if not lang.code:
+            # inactive language: the defaults of res.lang
+            code = 'en_US'
+        return {
+            # BIRT reads language_COUNTRY: drop the script of sr@latin
+            '__locale': code.split('@')[0],
+            'thousands_sep': (lang.thousands_sep or '') if lang.code else ',',
+            'decimal_point': lang.decimal_point or '.',
+            'date_pattern': java_date_pattern(lang.date_format or '%m/%d/%Y'),
+        }
+
     def _render_birt(self, report_ref, docids, data=None, output_format=None):
         """Render a BIRT report.
 
@@ -194,6 +268,9 @@ class IrActionsReport(models.Model):
         nested = params.pop('data', None)
         if isinstance(nested, dict):
             params.update(nested)
+        # Language and formats of the user who prints: values passed by the
+        # caller, nested or not, take precedence
+        params = {**self._get_birt_locale_params(), **params}
         if isinstance(docids, (list, tuple)):
             params['ids'] = ','.join(str(i) for i in docids)
         elif docids:

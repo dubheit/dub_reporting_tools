@@ -1,6 +1,6 @@
 {
     "name": "Reporting Tools - Carbone",
-    "version": "18.0.4.3.1",
+    "version": "18.0.4.4.0",
     "category": "Tools",
     "summary": "Carbone.io reporting engine integration with Studio",
     "author": "Dubhe Srls",

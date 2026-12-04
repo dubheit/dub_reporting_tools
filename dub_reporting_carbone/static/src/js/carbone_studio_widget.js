@@ -30,7 +30,7 @@ class CarboneStudioAction extends Component {
         const params = this.props.action.params || this.props.action.context || {};
         const templateId = params.template_id;
         const templateExtension = params.template_extension || 'docx';
-        const accessToken = params.access_token || '';
+        const tokenConfigured = params.token_configured;
         const sampleData = params.sample_data || {};
 
         if (!templateId) {
@@ -47,7 +47,7 @@ class CarboneStudioAction extends Component {
             return;
         }
 
-        if (!accessToken) {
+        if (!tokenConfigured) {
             this.notification.add("Carbone API token not configured.", { type: "danger" });
             setTimeout(() => this.action.doAction({ type: "ir.actions.act_window_close" }), 2000);
             return;
@@ -69,7 +69,9 @@ class CarboneStudioAction extends Component {
         studio.style.display = 'block';
         container.appendChild(studio);
 
-        studio.setConfig({ token: accessToken });
+        // No token and no origin: Studio sends its requests to this server,
+        // where the /template and /render proxies add the Carbone key, so the
+        // key never reaches the browser.
 
         const templateFile = { templateId, extension: templateExtension };
         const options = {

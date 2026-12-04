@@ -1,0 +1,138 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dub_reporting_carbone_printer
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261015\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 09:16+0000\n"
+"PO-Revision-Date: 2026-12-04 09:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/ir_actions_report.py:0
+msgid ""
+"Asynchronous Carbone reports cannot be sent to a printer (report %(name)s)."
+msgstr ""
+"I report Carbone asincroni non possono essere inviati a una stampante "
+"(report %(name)s)."
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/ir_actions_report.py:0
+msgid ""
+"Carbone reports can be sent only to printers that print from the server, "
+"such as CUPS or WebSocket printers. Printer %(printer)s uses %(backend)s."
+msgstr ""
+"I report Carbone possono essere inviati solo alle stampanti che stampano dal"
+" server, come quelle CUPS o WebSocket. La stampante %(printer)s usa "
+"%(backend)s."
+
+#. module: dub_reporting_carbone_printer
+#. odoo-javascript
+#: code:addons/dub_reporting_carbone_printer/static/src/js/carbone_print_handler.esm.js:0
+msgid "Could not send to printer!"
+msgstr "Impossibile inviare alla stampante!"
+
+#. module: dub_reporting_carbone_printer
+#: model:ir.model.fields,field_description:dub_reporting_carbone_printer.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:dub_reporting_carbone_printer.field_printing_printer__display_name
+msgid "Display Name"
+msgstr "Nome Visualizzato"
+
+#. module: dub_reporting_carbone_printer
+#: model:ir.model.fields,field_description:dub_reporting_carbone_printer.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:dub_reporting_carbone_printer.field_printing_printer__id
+msgid "ID"
+msgstr ""
+
+#. module: dub_reporting_carbone_printer
+#. odoo-javascript
+#: code:addons/dub_reporting_carbone_printer/static/src/js/carbone_print_handler.esm.js:0
+msgid "Issue on"
+msgstr "Problema su"
+
+#. module: dub_reporting_carbone_printer
+#: model:ir.model,name:dub_reporting_carbone_printer.model_printing_printer
+msgid "Logical Printer"
+msgstr "Stampante logica"
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/ir_actions_report.py:0
+msgid "No printer configured to print this report."
+msgstr "Nessuna stampante configurata per stampare questo report."
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/ir_actions_report.py:0
+msgid "Nothing to print: no records selected."
+msgstr "Niente da stampare: nessun record selezionato."
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/ir_actions_report.py:0
+msgid ""
+"Only PDF Carbone reports can be sent to a printer (report %(name)s produces "
+"%(format)s)."
+msgstr ""
+"Solo i report Carbone in PDF possono essere inviati a una stampante (il "
+"report %(name)s produce %(format)s)."
+
+#. module: dub_reporting_carbone_printer
+#. odoo-javascript
+#: code:addons/dub_reporting_carbone_printer/static/src/js/carbone_print_handler.esm.js:0
+msgid "Print"
+msgstr "Stampa"
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/ir_actions_report.py:0
+msgid ""
+"Report %(name)s produces a ZIP for several records and cannot be sent to a "
+"printer."
+msgstr ""
+"Il report %(name)s produce uno ZIP per più record e non può essere inviato a"
+" una stampante."
+
+#. module: dub_reporting_carbone_printer
+#: model:ir.model,name:dub_reporting_carbone_printer.model_ir_actions_report
+msgid "Report Action"
+msgstr "Azione report"
+
+#. module: dub_reporting_carbone_printer
+#. odoo-javascript
+#: code:addons/dub_reporting_carbone_printer/static/src/js/carbone_print_handler.esm.js:0
+msgid "Successfully sent to printer!"
+msgstr "Inviato correttamente alla stampante!"
+
+#. module: dub_reporting_carbone_printer
+#. odoo-python
+#: code:addons/dub_reporting_carbone_printer/models/printing_printer.py:0
+msgid ""
+"The print server %(server)s refused the password of user %(user)s. Update it"
+" in the print server settings."
+msgstr ""
+"Il server di stampa %(server)s ha rifiutato la password dell'utente "
+"%(user)s. Aggiornala nelle impostazioni del server di stampa."
+
+#. module: dub_reporting_carbone_printer
+#. odoo-javascript
+#: code:addons/dub_reporting_carbone_printer/static/src/js/carbone_print_handler.esm.js:0
+msgid "The report"
+msgstr "Il report"
+
+#. module: dub_reporting_carbone_printer
+#. odoo-javascript
+#: code:addons/dub_reporting_carbone_printer/static/src/js/carbone_print_handler.esm.js:0
+msgid "couldn't be printed. Click on the button below to download it"
+msgstr ""
+"non può essere stampato. Fare clic sul pulsante sottostante per scaricarlo"

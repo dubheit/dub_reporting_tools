@@ -147,7 +147,7 @@ reach the Carbone server.
 ### Self-hosted Carbone
 
 - **API URL**: the address of your Carbone server, as Odoo reaches it.
-- **Carbone Studio JS URL**: the browser loads the editor script from the
+- **Studio JS URL** (*Carbone Studio* setting): the browser loads the editor script from the
   Carbone CDN (`https://bin.carbone.io/studio/...`). Without internet
   access, or to pin a version, host the script on your network and set
   its address here. Use Studio 5.1 or later: older versions open the

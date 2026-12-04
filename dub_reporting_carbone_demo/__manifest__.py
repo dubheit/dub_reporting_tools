@@ -1,6 +1,6 @@
 {
     "name": "Reporting Tools - Carbone Demo",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Reporting",
     "summary": "Demo Carbone reports for invoices and sales orders",
     "author": "Dubhe Srls",
@@ -14,6 +14,7 @@ Demo reports using Carbone.io templates from https://carbone.io/examples/
 Includes:
 - Invoice Simple (account.move)
 - Quote with Datasheet (sale.order)
+- Quote by Section (sale.order), with section subtotals
 
 Templates are provided by CarboneIO SAS as open examples.
     """,
@@ -24,6 +25,9 @@ Templates are provided by CarboneIO SAS as open examples.
     ],
     "data": [
         "reports/report.xml",
+    ],
+    "demo": [
+        "demo/sale_order_sections.xml",
     ],
     "license": "LGPL-3",
     "installable": True,

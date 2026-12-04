@@ -57,7 +57,7 @@ class CarboneStudioWizard(models.TransientModel):
                 # Evaluate JSON data expression directly (same as _prepare_render_payload)
                 sample_data = safe_eval(
                     report.carbone_json_data.replace('\n', ''),
-                    {'object': record}
+                    report._carbone_eval_context(record)
                 )
                 _logger.info(f"Studio wizard: sample_data keys={list(sample_data.keys()) if sample_data else 'empty'}")
             except Exception as e:
@@ -85,7 +85,9 @@ class CarboneStudioWizard(models.TransientModel):
                     'template_id': template_id,
                     'template_extension': template_extension,
                     'api_url': company.carbone_api_url or 'https://api.carbone.io',
-                    'access_token': company.carbone_access_token,
+                    # Studio goes through the Odoo proxies, which add the key:
+                    # the browser never receives it
+                    'token_configured': bool(company.carbone_access_token),
                     'sample_data': sample_data,
                     'record_name': record.display_name if record else None,
                 },

@@ -113,12 +113,45 @@ on {d.invoice_date_due:formatD(DD/MM/YYYY)}.
 
 Full Carbone syntax reference: [carbone.io/documentation](https://carbone.io/documentation.html).
 
+### Section subtotals
+
+Odoo prints the subtotal of each section of an order or invoice but does
+not store it. In the data expression, `section_subtotal(line)` returns it:
+for a section, the sum of the lines after it up to the next section; for
+any other line, its own amount. A second argument picks another amount, for
+example `section_subtotal(line, 'price_total')`.
+
+```python
+"lines": [{
+    "name": l.name,
+    "type": l.display_type or 'product',
+    "subtotal": section_subtotal(l),
+} for l in object.order_line],
+```
+
+The *Quote by Section* report of
+[`dub_reporting_carbone_demo`](../dub_reporting_carbone_demo) uses it.
+
 ## Studio integration
 
 If you have a **Carbone Enterprise** licence, the module embeds **Carbone
-Studio** — a live, browser-based template editor. Click *Edit in Studio*
+Studio** — a live, browser-based template editor. Click *Carbone Studio*
 from any Carbone report and your template opens in the Studio UI with
 Odoo data bindings preloaded.
+
+Studio talks only to Odoo: the editor sends its `/template` and `/render`
+requests to Odoo, which forwards them to the configured API URL and adds
+the API token. The browser never receives the token and does not need to
+reach the Carbone server.
+
+### Self-hosted Carbone
+
+- **API URL**: the address of your Carbone server, as Odoo reaches it.
+- **Studio JS URL** (*Carbone Studio* setting): the browser loads the editor script from the
+  Carbone CDN (`https://bin.carbone.io/studio/...`). Without internet
+  access, or to pin a version, host the script on your network and set
+  its address here. Use Studio 5.1 or later: older versions open the
+  template with the deprecated `openTemplate()`.
 
 ## Output formats
 

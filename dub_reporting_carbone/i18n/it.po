@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20260926\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 15:32+0000\n"
-"PO-Revision-Date: 2026-11-24 15:32+0000\n"
+"POT-Creation-Date: 2026-12-04 11:19+0000\n"
+"PO-Revision-Date: 2026-12-04 11:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1335,10 +1335,12 @@ msgstr ""
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_json_data
 msgid ""
 "Python code to prepare JSON data for Carbone rendering. Use 'object' "
-"variable to access the record."
+"variable to access the record, and section_subtotal(line) for the amount of "
+"a section of an order or invoice."
 msgstr ""
 "Codice Python per preparare i dati JSON per il rendering Carbone. Usa la "
-"variabile 'object' per accedere al record."
+"variabile 'object' per accedere al record e section_subtotal(line) per "
+"l'importo di una sezione di un ordine o di una fattura."
 
 #. module: dub_reporting_carbone
 #: model:ir.model.fields,help:dub_reporting_carbone.field_ir_actions_report__carbone_image_quality
@@ -1634,9 +1636,9 @@ msgid ""
 "version is uploaded, this one is scheduled for deletion on Carbone if no "
 "other report uses it."
 msgstr ""
-"Versione del template sostituita da una modifica del template o della "
-"cache. Caricata la nuova versione, questa viene programmata per "
-"l'eliminazione su Carbone se nessun altro report la usa."
+"Versione del template sostituita da una modifica del template o della cache."
+" Caricata la nuova versione, questa viene programmata per l'eliminazione su "
+"Carbone se nessun altro report la usa."
 
 #. module: dub_reporting_carbone
 #. odoo-python
@@ -1686,7 +1688,11 @@ msgid ""
 "rendering method. HTML means the report will be opened directly in your "
 "browser PDF means the report will be rendered using Wkhtmltopdf and "
 "downloaded by the user."
-msgstr "Il tipo di report che verrà renderizzato, ognuno con il proprio metodo di rendering. HTML significa che il report verrà aperto direttamente nel browser. PDF significa che il report verrà renderizzato usando Wkhtmltopdf e scaricato dall'utente."
+msgstr ""
+"Il tipo di report che verrà renderizzato, ognuno con il proprio metodo di "
+"rendering. HTML significa che il report verrà aperto direttamente nel "
+"browser. PDF significa che il report verrà renderizzato usando Wkhtmltopdf e"
+" scaricato dall'utente."
 
 #. module: dub_reporting_carbone
 #. odoo-python

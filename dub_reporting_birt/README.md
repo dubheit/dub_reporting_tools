@@ -18,6 +18,7 @@ reports that query PostgreSQL straight with SQL.
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
 - [Template authoring](#template-authoring)
+- [Language and formats](#language-and-formats)
 - [HTTP template mode](#http-template-mode)
 - [JDBC configuration](#jdbc-configuration)
 - [Supported output formats](#supported-output-formats)
@@ -114,6 +115,53 @@ Designer** — a free desktop tool. The designer lets you:
 - Preview with real data straight from PostgreSQL
 
 Upload the `.rptdesign` into the Odoo report action and you're done.
+
+## Language and formats
+
+Every render sends BIRT the language of the user who prints, with the
+number and date formats of that language in Odoo (*Settings > Languages*):
+
+| Parameter | Example (Italian) | Use |
+|---|---|---|
+| `__locale` | `it_IT` | BIRT locale: formats with no locale of their own, `reportContext.getLocale()` |
+| `thousands_sep` | `.` | thousands separator, for scripts |
+| `decimal_point` | `,` | decimal separator, for scripts |
+| `date_pattern` | `dd/MM/yyyy` | date format, as a `java.text.SimpleDateFormat` pattern |
+
+A document that goes to a customer can use the customer's language:
+
+```python
+report.with_context(lang=partner.lang)._render_birt(report.report_name, partner.ids)
+```
+
+A value passed by the caller in `data` replaces the computed one, e.g.
+`data={'date_pattern': 'yyyy-MM-dd'}`.
+
+In the template:
+
+- **Numbers and dates**: leave *Locale* on *Auto* in *Format Number* and
+  *Format DateTime*, so the `numberFormat` and `dateTimeFormat` structures
+  have no `locale` property. BIRT then formats with `__locale`; a fixed
+  locale keeps winning over it.
+- **Scripts**: use the locale of the render instead of a fixed one.
+
+  ```javascript
+  var locale = reportContext.getLocale();
+  var amount = new java.text.DecimalFormat("#,##0.00",
+      java.text.DecimalFormatSymbols.getInstance(locale)).format(value);
+  var date = new java.text.SimpleDateFormat(params["date_pattern"], locale)
+      .format(value);
+  ```
+
+- `thousands_sep`, `decimal_point` and `date_pattern` reach `params[]` only
+  if the template declares them as report parameters (String, hidden, with a
+  default value; allow blank on `thousands_sep`, empty in some languages).
+  Templates that do not declare them ignore them.
+
+The stock viewer endpoints (`/run`, `/preview`) apply `__locale`. A custom
+servlet, such as a two-phase `/run2phase`, must read it and pass it to
+`setLocale()` of both its run and render tasks, otherwise the render uses
+the locale of the BIRT JVM.
 
 ## HTTP template mode
 

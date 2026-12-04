@@ -106,7 +106,15 @@ class CarboneStudioAction extends Component {
         });
 
         await new Promise(resolve => setTimeout(resolve, 500));
-        studio.openTemplate(templateFile, options);
+        if (studio.openTemplateVersionId) {
+            // openTemplate() is deprecated since Studio 5.1: set the render
+            // options, then open the template version uploaded by Odoo
+            studio.setRenderOptions(options);
+            studio.openTemplateVersionId(templateId, templateExtension);
+        } else {
+            // the Studio version set in the settings predates 5.1
+            studio.openTemplate(templateFile, options);
+        }
 
         let attempts = 0;
         const pollInterval = setInterval(() => {

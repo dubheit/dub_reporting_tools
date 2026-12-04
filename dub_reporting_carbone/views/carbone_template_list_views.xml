@@ -11,12 +11,12 @@
                         type="object"
                         string="Refresh"
                         class="btn-secondary"
-                        icon="fa-refresh"/>
+                        icon="refresh"/>
                     <button name="action_delete_orphan_templates"
                         type="object"
                         string="Delete Orphans"
                         class="btn-warning"
-                        icon="fa-trash"
+                        icon="delete"
                         confirm="Delete all templates not linked to any Odoo report?"/>
                 </header>
                 <field name="name"/>
@@ -36,7 +36,7 @@
                     type="object"
                     string="Delete"
                     class="btn-link text-danger"
-                    icon="fa-trash"
+                    icon="delete"
                     confirm="Delete this template from Carbone server?"
                     invisible="linked_report_id"/>
             </list>

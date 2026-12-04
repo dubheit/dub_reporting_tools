@@ -1,7 +1,8 @@
 import json
 import logging
 from odoo import http
-from odoo.http import request, content_disposition
+from odoo.http import request
+from odoo.http.stream import content_disposition
 from odoo.addons.web.controllers.report import ReportController
 
 _logger = logging.getLogger(__name__)

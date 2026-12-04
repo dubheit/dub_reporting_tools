@@ -1,4 +1,3 @@
-import base64
 import json
 import logging
 import os
@@ -7,6 +6,7 @@ from unittest.mock import patch, MagicMock
 import requests
 from odoo.tests.common import TransactionCase, tagged, _super_send
 from odoo.exceptions import ValidationError
+from odoo.tools import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
@@ -336,7 +336,7 @@ class TestCarboneTemplateLifecycle(TransactionCase):
         return _response(content=b'%PDF-1.4 mock')
 
     def _change_template(self):
-        self.report.write({'carbone_template_file': base64.b64encode(b'new template content')})
+        self.report.write({'carbone_template_file': BinaryBytes(b'new template content')})
 
     def test_01_render_uploads_again_a_missing_template(self):
         """A cached template that Carbone lost is uploaded again and the render retried."""
@@ -407,8 +407,8 @@ class TestCarboneTemplateLifecycle(TransactionCase):
 
     def test_05_zero_grace_deletes_at_once(self):
         """With a grace period of 0 days the replaced version is deleted at once."""
-        self.env['ir.config_parameter'].sudo().set_param(
-            'dub_reporting_carbone.retired_template_grace_days', '0')
+        self.env['ir.config_parameter'].sudo().set_int(
+            'dub_reporting_carbone.retired_template_grace_days', 0)
         self.report.action_invalidate_template_cache()
 
         with patch(f'{_MODULE_REQUESTS}.post', side_effect=self._post), \

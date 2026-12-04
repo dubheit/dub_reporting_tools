@@ -79,9 +79,9 @@ class ResConfigSettings(models.TransientModel):
                     # Service status
                     success = data.get('success', False)
                     if success:
-                        status_info.append('<span class="text-success"><i class="fa fa-check-circle"/> Service Online</span>')
+                        status_info.append('<span class="text-success"><i class="oi" data-icon="check_circle"/> Service Online</span>')
                     else:
-                        status_info.append('<span class="text-danger"><i class="fa fa-times-circle"/> Service Error</span>')
+                        status_info.append('<span class="text-danger"><i class="oi" data-icon="cancel"/> Service Error</span>')
 
                     # Version info
                     version = data.get('version')
@@ -90,15 +90,15 @@ class ResConfigSettings(models.TransientModel):
 
                     record.carbone_api_status = ' '.join(status_info)
                 else:
-                    record.carbone_api_status = f'<span class="text-warning"><i class="fa fa-exclamation-triangle"/> HTTP {response.status_code}</span>'
+                    record.carbone_api_status = f'<span class="text-warning"><i class="oi" data-icon="warning"/> HTTP {response.status_code}</span>'
 
             except requests.exceptions.Timeout:
-                record.carbone_api_status = '<span class="text-danger"><i class="fa fa-clock-o"/> Connection Timeout</span>'
+                record.carbone_api_status = '<span class="text-danger"><i class="oi" data-icon="schedule"/> Connection Timeout</span>'
             except requests.exceptions.ConnectionError:
-                record.carbone_api_status = '<span class="text-danger"><i class="fa fa-unlink"/> Connection Failed</span>'
+                record.carbone_api_status = '<span class="text-danger"><i class="oi" data-icon="link_off"/> Connection Failed</span>'
             except Exception as e:
                 _logger.warning("Carbone API status check failed: %s", e)
-                record.carbone_api_status = f'<span class="text-danger"><i class="fa fa-exclamation-circle"/> Error</span>'
+                record.carbone_api_status = f'<span class="text-danger"><i class="oi" data-icon="error"/> Error</span>'
 
     def action_test_carbone_connection(self):
         """Test Carbone API connection and show detailed result."""

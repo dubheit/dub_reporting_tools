@@ -25,7 +25,7 @@
                                 <span class="col-3 o_light_label">Status</span>
                                 <field name="carbone_api_status" class="col-6" nolabel="1"/>
                                 <button name="action_test_carbone_connection" type="object"
-                                        string="Test Connection" class="btn-link" icon="fa-refresh"/>
+                                        string="Test Connection" class="btn-link" icon="refresh"/>
                             </div>
                         </div>
                     </setting>
@@ -70,7 +70,7 @@
                                     type="object"
                                     string="View Server Templates"
                                     class="btn-secondary"
-                                    icon="fa-cloud"/>
+                                    icon="cloud"/>
                             </div>
                         </div>
                     </setting>

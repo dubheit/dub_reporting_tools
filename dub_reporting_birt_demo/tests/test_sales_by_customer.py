@@ -1,4 +1,3 @@
-import base64
 from datetime import date
 from unittest.mock import patch
 
@@ -69,7 +68,7 @@ class TestSalesByCustomer(TransactionCase):
         """Run the data set query of the template with the wizard
         parameters, bound by position as BIRT binds them."""
         report = self.env.ref(REPORT)
-        design = etree.fromstring(base64.b64decode(report.birt_template_file))
+        design = etree.fromstring(report.birt_template_file.content)
         data_set = design.find(".//b:oda-data-set[@name='Orders']", NS)
         query = data_set.find("b:property[@name='queryText']", NS).text
         bindings = sorted(
@@ -141,7 +140,7 @@ class TestSalesByCustomer(TransactionCase):
                     "lbl_page"):
             self.assertTrue(params[key], key)
         # every parameter is declared by the template, or BIRT ignores it
-        design = etree.fromstring(base64.b64decode(self.env.ref(REPORT).birt_template_file))
+        design = etree.fromstring(self.env.ref(REPORT).birt_template_file.content)
         declared = {p.get("name") for p in design.iterfind(".//b:scalar-parameter", NS)}
         self.assertLessEqual(set(params), declared)
 

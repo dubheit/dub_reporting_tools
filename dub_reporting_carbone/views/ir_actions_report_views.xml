@@ -10,7 +10,7 @@
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_open_in_studio"
                     type="object"
-                    icon="fa-pencil"
+                    icon="edit"
                     class="oe_stat_button"
                     invisible="report_type != 'carbone' or not carbone_template_file">
                     <div class="o_field_widget o_stat_info">
@@ -219,7 +219,7 @@
                                 string="Invalidate Cache"
                                 type="object"
                                 class="btn-secondary"
-                                icon="fa-refresh"
+                                icon="refresh"
                                 invisible="not carbone_template_id"/>
                         </group>
                     </group>

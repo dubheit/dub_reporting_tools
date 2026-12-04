@@ -1,25 +1,20 @@
 /** @odoo-module **/
 
 import { registry } from "@web/core/registry";
-import { Component, onMounted, useRef } from "@odoo/owl";
+import { Component, onMounted, signal, useProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { rpc } from "@web/core/network/rpc";
 import { loadJS } from "@web/core/assets";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 class CarboneStudioAction extends Component {
     static template = "dub_reporting_carbone.CarboneStudioAction";
-    static props = {
-        action: Object,
-        actionId: { type: [Number, Boolean], optional: true },
-        updateActionState: { type: Function, optional: true },
-        className: { type: String, optional: true },
-        "*": true,
-    };
+    props = useProps({ ...standardActionServiceProps });
+    containerRef = signal.ref();
 
     setup() {
         this.action = useService("action");
         this.notification = useService("notification");
-        this.containerRef = useRef("studioContainer");
 
         onMounted(() => {
             this.initStudio();
@@ -55,7 +50,7 @@ class CarboneStudioAction extends Component {
 
         await this.loadStudioScript();
 
-        const container = this.containerRef.el;
+        const container = this.containerRef();
         if (!container) return;
 
         const existingStudio = document.querySelector('carbone-studio');

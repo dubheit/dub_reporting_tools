@@ -1,5 +1,4 @@
 import logging
-import base64
 from markupsafe import Markup
 from odoo import models, fields, api, _
 
@@ -37,7 +36,7 @@ class CarboneAsyncRender(models.Model):
         Prefers a direct chat from OdooBot; falls back to notification.
         
         Args:
-            content: Report binary content (base64)
+            content: Report file content (raw bytes)
             filename: Report filename
         """
         self.ensure_one()
@@ -45,7 +44,7 @@ class CarboneAsyncRender(models.Model):
         # Create attachment
         attachment = self.env['ir.attachment'].sudo().create({
             'name': filename,
-            'datas': content,
+            'raw': content,
             'mimetype': 'application/pdf',
             'type': 'binary',
         })
@@ -86,7 +85,7 @@ class CarboneAsyncRender(models.Model):
                 body=message,
                 subject=_('Report Ready: %s') % self.report_id.name,
                 author_id=odoobot.id,
-                attachments=[(filename, base64.b64decode(content))],
+                attachments=[(filename, content)],
                 message_type='comment',
                 subtype_xmlid='mail.mt_comment',
             )
@@ -102,7 +101,7 @@ class CarboneAsyncRender(models.Model):
                 body=message,
                 subject=_('Report Ready: %s') % self.report_id.name,
                 author_id=odoobot.id,
-                attachments=[(filename, base64.b64decode(content))],
+                attachments=[(filename, content)],
             )
             _logger.info(f"Report notification sent to user {self.user_id.name} (Inbox)")
         except Exception as e:
@@ -112,7 +111,7 @@ class CarboneAsyncRender(models.Model):
                 body=message,
                 subject=_('Report Ready: %s') % self.report_id.name,
                 author_id=odoobot.id,
-                attachments=[(filename, base64.b64decode(content))],
+                attachments=[(filename, content)],
             )
             _logger.info(f"Report posted on partner chatter for user {self.user_id.name}")
 

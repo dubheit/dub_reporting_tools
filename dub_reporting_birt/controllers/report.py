@@ -1,11 +1,11 @@
-import base64
 import json
 import logging
 import mimetypes
 
 from odoo import http
 from odoo.exceptions import UserError
-from odoo.http import content_disposition, request
+from odoo.http import request
+from odoo.http.stream import content_disposition
 from odoo.addons.dub_reporting_base.controllers.report import BaseReportController
 from odoo.tools.misc import consteq
 from odoo.tools.safe_eval import safe_eval, time
@@ -56,11 +56,11 @@ class BirtReportTemplateController(http.Controller):
                 ('report_name', '=', report_name_rpt),
             ], limit=1)
         if not report or not report.birt_template_file:
-            return request.not_found()
+            raise request.not_found()
         # same answer as a missing report: a wrong token reveals nothing
         if not token or not consteq(token, report._get_birt_template_token()):
-            return request.not_found()
-        content = base64.b64decode(report.birt_template_file)
+            raise request.not_found()
+        content = report.birt_template_file.content
         return request.make_response(
             content,
             headers=[
@@ -108,7 +108,7 @@ class BirtReportController(BaseReportController):
     def report_birt(self, report_name, docids=None, **kwargs):
         report = self._get_report_from_name(report_name)
         if not report:
-            return request.not_found()
+            raise request.not_found()
 
         data = kwargs.get('data') or {}
         if isinstance(data, str):
@@ -191,13 +191,13 @@ class BirtReportViewerController(http.Controller):
     )
     def birt_viewer_content(self, model, res_id, fmt='pdf', download=None, **kwargs):
         if fmt not in ('pdf', 'html') or model not in request.env:
-            return request.not_found()
+            raise request.not_found()
         Wizard = request.env[model]
         if Wizard._abstract or not hasattr(Wizard, '_birt_viewer_render'):
-            return request.not_found()
+            raise request.not_found()
         wizard = Wizard.browse(res_id).exists()
         if not wizard or wizard.create_uid != request.env.user:
-            return request.not_found()
+            raise request.not_found()
         wizard.check_access('read')
         content, fmt = wizard._birt_viewer_render(fmt)
         if fmt == 'html' and not download:

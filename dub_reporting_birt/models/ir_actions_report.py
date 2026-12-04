@@ -1,4 +1,3 @@
-import base64
 import logging
 from io import BytesIO
 from urllib.parse import urlencode, urljoin
@@ -10,6 +9,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import hmac as odoo_hmac
 from odoo.tools.safe_eval import safe_eval
+from odoo.tools import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
@@ -349,7 +349,7 @@ class IrActionsReport(models.Model):
         if not self.birt_template_file:
             return
         try:
-            content = base64.b64decode(self.birt_template_file)
+            content = self.birt_template_file.content
             tree = etree.parse(BytesIO(content))
             root = tree.getroot()
             changed = False
@@ -369,7 +369,7 @@ class IrActionsReport(models.Model):
             if changed:
                 new_content = etree.tostring(tree, encoding='UTF-8', xml_declaration=True)
                 super(IrActionsReport, self).write({
-                    'birt_template_file': base64.b64encode(new_content),
+                    'birt_template_file': BinaryBytes(new_content),
                 })
         except Exception as e:
             _logger.error("Error updating BIRT template metadata: %s", e)

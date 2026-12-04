@@ -33,7 +33,7 @@ modules are present.
         'views/ir_actions_report_views.xml',
     ],
     'license': 'LGPL-3',
-    'installable': True,
+    'installable': False,
     'application': False,
     'auto_install': True,
 }

@@ -3,15 +3,15 @@
     <t t-name="dub_reporting_birt.BirtViewer">
         <div class="o_action o_birt_viewer">
             <Layout display="{ controlPanel: {} }">
-                <t t-set-slot="control-panel-create-button">
-                    <t t-if="params">
+                <t t-set-slot="control-panel-buttons">
+                    <t t-if="this.params">
                         <button
                             type="button"
                             class="btn btn-primary text-nowrap"
-                            t-on-click="editParameters"
+                            t-on-click="this.editParameters"
                         >Edit parameters</button>
                         <button
-                            t-if="state.format === 'html'"
+                            t-if="this.state.format === 'html'"
                             type="button"
                             class="btn btn-secondary"
                             t-on-click="() => this.switchFormat('pdf')"
@@ -25,68 +25,68 @@
                         <button
                             type="button"
                             class="btn btn-secondary"
-                            t-on-click="download"
+                            t-on-click="this.download"
                         >Download</button>
                     </t>
                 </t>
                 <t t-set-slot="control-panel-navigation-additional">
-                    <t t-if="params">
-                        <div t-if="state.format === 'html'" class="btn-group">
+                    <t t-if="this.params">
+                        <div t-if="this.state.format === 'html'" class="btn-group">
                             <button
                                 type="button"
                                 class="btn btn-secondary"
                                 title="Zoom out"
                                 t-on-click="() => this.setZoom(-1)"
-                            ><i class="fa fa-search-minus" /></button>
+                            ><i class="oi" data-icon="zoom_out" /></button>
                             <button
                                 type="button"
                                 class="btn btn-secondary"
                                 title="Fit to width"
                                 t-on-click="() => this.setZoom(0)"
-                            ><t t-esc="state.zoom || state.fitZoom" />%</button>
+                            ><t t-out="this.state.zoom || this.state.fitZoom" />%</button>
                             <button
                                 type="button"
                                 class="btn btn-secondary"
                                 title="Zoom in"
                                 t-on-click="() => this.setZoom(1)"
-                            ><i class="fa fa-search-plus" /></button>
+                            ><i class="oi" data-icon="zoom_in" /></button>
                         </div>
                         <button
-                            t-if="state.format === 'html' and state.foldable and state.folded"
+                            t-if="this.state.format === 'html' and this.state.foldable and this.state.folded"
                             type="button"
                             class="btn btn-secondary"
                             title="Expand all"
                             t-on-click="() => this.foldAll(false)"
-                        ><i class="fa fa-plus-square-o" /></button>
+                        ><i class="oi" data-icon="add_box" /></button>
                         <button
-                            t-elif="state.format === 'html' and state.foldable"
+                            t-elif="this.state.format === 'html' and this.state.foldable"
                             type="button"
                             class="btn btn-secondary"
                             title="Collapse all"
                             t-on-click="() => this.foldAll(true)"
-                        ><i class="fa fa-minus-square-o" /></button>
+                        ><i class="oi" data-icon="indeterminate_check_box" /></button>
                     </t>
                 </t>
-                <div t-if="!params" class="o_view_nocontent">
+                <div t-if="!this.params" class="o_view_nocontent">
                     <div class="o_nocontent_help">
                         <p>The report is no longer available: print it again.</p>
                     </div>
                 </div>
                 <div t-else="" class="position-relative h-100">
                     <div
-                        t-if="state.loading"
+                        t-if="this.state.loading"
                         class="position-absolute top-50 start-50 translate-middle"
                     >
-                        <i class="fa fa-circle-o-notch fa-spin fa-2x text-muted" />
+                        <i class="oi oi-spin oi-2x text-muted" data-icon="autorenew" />
                     </div>
                     <!-- t-key: a new iframe per format, so the sandbox
                          attribute applies to the new document -->
                     <iframe
-                        t-ref="iframe"
-                        t-key="state.format"
-                        t-att-src="iframeSrc"
-                        t-att-sandbox="state.format === 'html' ? 'allow-same-origin' : undefined"
-                        t-on-load="onIframeLoad"
+                        t-ref="this.iframe"
+                        t-key="this.state.format"
+                        t-att-src="this.iframeSrc"
+                        t-att-sandbox="this.state.format === 'html' ? 'allow-same-origin' : undefined"
+                        t-on-load="this.onIframeLoad"
                         class="h-100 w-100 d-block border-0"
                     />
                 </div>

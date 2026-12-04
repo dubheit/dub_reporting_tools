@@ -1,6 +1,6 @@
 {
     "name": "Reporting Tools - Carbone",
-    "version": "19.0.4.2.0",
+    "version": "20.0.4.2.0",
     "category": "Tools",
     "summary": "Carbone.io reporting engine integration with Studio",
     "author": "Dubhe Srls",
@@ -29,7 +29,7 @@ Requirements:
     "depends": ["dub_reporting_base"],
     "external_dependencies": {"python": ["requests"]},
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizard/carbone_studio_wizard_views.xml",
         "views/carbone_translation_views.xml",
         "views/res_config_settings.xml",

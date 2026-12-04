@@ -6,6 +6,7 @@ import requests
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.safe_eval import safe_eval
+from odoo.tools import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
@@ -386,9 +387,7 @@ class IrActionsReport(models.Model):
 
         elif self.carbone_template_file:
             # Use uploaded file
-            template_data = self.carbone_template_file
-            if isinstance(template_data, bytes):
-                template_data = template_data.decode('utf-8')
+            template_data = self.carbone_template_file.to_base64()
             template_name = self.carbone_template_filename or f"{self.name}.odt"
             return template_data, template_name
 
@@ -779,10 +778,9 @@ class IrActionsReport(models.Model):
         if not company.carbone_api_url or not company.carbone_access_token:
             return False
 
-        param = self.env['ir.config_parameter'].sudo().get_param(
-            'dub_reporting_carbone.retired_template_grace_days', '7')
         try:
-            grace_days = max(int(param), 0)
+            grace_days = max(self.env['ir.config_parameter'].sudo().get_int(
+                'dub_reporting_carbone.retired_template_grace_days', 7), 0)
         except (TypeError, ValueError):
             grace_days = 7
 
@@ -1262,7 +1260,7 @@ class IrActionsReport(models.Model):
             payload = report._prepare_render_payload(recordset)
 
             # Webhook URL and correlation id
-            webhook_base = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+            webhook_base = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
             webhook_url = f"{webhook_base}/carbone/webhook"
             import uuid
             request_id = str(uuid.uuid4())
@@ -1406,8 +1404,10 @@ class IrActionsReport(models.Model):
             name_part = filename.rsplit('.', 1)[0] if '.' in filename else filename
             filename = f"{name_part}.{extension}"
 
+        # Carbone Studio sends a data URI: keep only the file content
+        payload = data_uri.split(',', 1)[1] if data_uri.startswith('data:') else data_uri
         self.write({
-            'carbone_template_file': data_uri,
+            'carbone_template_file': BinaryBytes(base64.b64decode(payload)),
             'carbone_template_filename': filename,
             'carbone_template_id': False,
         })

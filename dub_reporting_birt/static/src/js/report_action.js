@@ -36,14 +36,7 @@ registry
         } finally {
             env.services.ui.unblock();
         }
-        const onClose = options.onClose;
-        if (action.close_on_report_download) {
-            return env.services.action.doAction(
-                {type: "ir.actions.act_window_close"},
-                {onClose}
-            );
-        } else if (onClose) {
-            onClose();
-        }
-        return Promise.resolve(true);
+        // The action service closes the dialog (close_on_report_download)
+        // or calls onClose once a handler returns true.
+        return true;
     });

@@ -1,16 +1,13 @@
 import json
-import base64
 import logging
 import mimetypes
 import requests
 from odoo import _, fields
 from odoo.addons.web.controllers.report import ReportController
-from odoo.http import (
-    content_disposition,
-    request,
-    route,
-)
+from odoo.http import request, route
+from odoo.http.stream import content_disposition
 from odoo.tools.safe_eval import safe_eval, time
+from odoo.tools import BinaryBytes
 
 _logger = logging.getLogger(__name__)
 
@@ -289,8 +286,8 @@ class ReportController(ReportController):
             actual_ext = render_id.rsplit('.', 1)[-1] if '.' in render_id else report.carbone_report_type
             filename = f"{report.name}.{actual_ext}"
 
-            async_render.write({'state': 'completed', 'result_file': base64.b64encode(retrieve_response.content), 'result_filename': filename})
-            async_render._notify_user(base64.b64encode(retrieve_response.content), filename)
+            async_render.write({'state': 'completed', 'result_file': BinaryBytes(retrieve_response.content), 'result_filename': filename})
+            async_render._notify_user(retrieve_response.content, filename)
             return request.make_json_response({'status': 'success'})
         except Exception as e:
             _logger.error(f"Webhook JSON handler error: {e}", exc_info=True)
@@ -349,7 +346,7 @@ class ReportController(ReportController):
             # Save result
             async_render.write({
                 'state': 'completed',
-                'result_file': base64.b64encode(retrieve_response.content),
+                'result_file': BinaryBytes(retrieve_response.content),
                 'result_filename': filename,
             })
             
@@ -360,7 +357,7 @@ class ReportController(ReportController):
             
             # Notify user via chat
             async_render._notify_user(
-                base64.b64encode(retrieve_response.content),
+                retrieve_response.content,
                 filename
             )
             

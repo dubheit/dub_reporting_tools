@@ -1,6 +1,6 @@
 {
     "name": "Reporting Tools - BIRT",
-    "version": "19.0.2.5.0",
+    "version": "20.0.2.5.0",
     "category": "Tools",
     "summary": "Eclipse BIRT reporting engine integration",
     "author": "Dubhe Srls",

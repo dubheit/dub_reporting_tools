@@ -17,7 +17,7 @@
                         string="Open Studio"
                         type="object"
                         class="btn-primary"
-                        icon="fa-pencil"/>
+                        icon="edit"/>
                     <button string="Cancel" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>

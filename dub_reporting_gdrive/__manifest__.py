@@ -45,7 +45,7 @@ Requirements
         'wizard/gdrive_file_picker_views.xml',
     ],
     'license': 'LGPL-3',
-    'installable': True,
+    'installable': False,
     'application': False,
     'auto_install': False,
 }

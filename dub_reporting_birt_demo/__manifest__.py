@@ -1,6 +1,6 @@
 {
     "name": "Reporting Tools - BIRT Demo",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Reporting",
     "summary": "Demo BIRT report: sales by customer in the on-screen viewer",
     "author": "Dubhe Srls",
@@ -22,7 +22,7 @@ A wizard report showing what the BIRT engine does in Odoo:
         "sale_management",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "reports/report.xml",
         "views/sales_by_customer_wizard_views.xml",
     ],

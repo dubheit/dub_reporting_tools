@@ -9,7 +9,7 @@ class CarboneStudioConfigController(http.Controller):
 
     @http.route(
         "/carbone_config/studio_params",
-        type="json", auth="user"
+        type="jsonrpc", auth="user"
     )
     def get_studio_params(self):
         """Return Studio configuration for the JS widget."""

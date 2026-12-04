@@ -1,7 +1,7 @@
-import base64
 from urllib.parse import parse_qs, urlsplit
 
 from odoo.tests import HttpCase, tagged
+from odoo.tools import BinaryBytes
 
 TEMPLATE = b"<?xml version='1.0'?><report/>"
 
@@ -19,7 +19,7 @@ class TestBirtTemplateToken(HttpCase):
             'report_type': 'birt',
             'report_name': 'dub_reporting_birt.token_test',
             'birt_template_mode': 'http',
-            'birt_template_file': base64.b64encode(TEMPLATE),
+            'birt_template_file': BinaryBytes(TEMPLATE),
             'birt_template_filename': 'token_test.rptdesign',
         })
 

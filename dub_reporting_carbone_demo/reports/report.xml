@@ -8,10 +8,9 @@
         <field name="report_type">carbone</field>
         <field name="carbone_report_type">pdf</field>
         <field name="carbone_template_file"
-               type="base64"
+               type="bytes"
                file="dub_reporting_carbone_demo/reports/templates/invoice_simple.docx"/>
         <field name="report_name">carbone_demo_invoice_simple</field>
-        <field name="report_file">carbone_demo_invoice_simple</field>
         <field name="print_report_name">'Invoice - %s' % (object.name or 'Draft')</field>
         <field name="carbone_json_data">{
     "id": object.id,
@@ -23,7 +22,7 @@
         "address": object.company_id.street or '',
         "postalCode": object.company_id.zip or '',
         "city": object.company_id.city or '',
-        "logo": ('data:image/png;base64,' + object.company_id.logo.decode()) if object.company_id.logo else '',
+        "logo": ('data:image/png;base64,' + object.company_id.logo.to_base64()) if object.company_id.logo else '',
     },
     "customer": {
         "name": object.partner_id.name or '',
@@ -37,7 +36,7 @@
         "quantity": l.quantity,
         "priceTotal": l.price_subtotal,
         "barcode_ean13": l.product_id.barcode or '',
-        "image": ('data:image/png;base64,' + l.product_id.image_128.decode()) if l.product_id.image_128 else '',
+        "image": ('data:image/png;base64,' + l.product_id.image_128.to_base64()) if l.product_id.image_128 else '',
     } for l in object.invoice_line_ids if l.display_type == 'product'],
 }
         </field>
@@ -86,17 +85,16 @@
         <field name="report_type">carbone</field>
         <field name="carbone_report_type">pdf</field>
         <field name="carbone_template_file"
-               type="base64"
+               type="bytes"
                file="dub_reporting_carbone_demo/reports/templates/quote_datasheet.docx"/>
         <field name="report_name">carbone_demo_quote_datasheet</field>
-        <field name="report_file">carbone_demo_quote_datasheet</field>
         <field name="print_report_name">'Quote - %s' % (object.name or 'Draft')</field>
         <field name="carbone_json_data">{
     "quoteId": object.id,
     "products": [{
         "name": l.product_id.name or l.name or '',
         "datasheet": '',
-        "picture": ('data:image/png;base64,' + l.product_id.image_128.decode()) if l.product_id.image_128 else '',
+        "picture": ('data:image/png;base64,' + l.product_id.image_128.to_base64()) if l.product_id.image_128 else '',
         "characteristics": [
             {"att": "Qty", "val": str(int(l.product_uom_qty))},
             {"att": "UoM", "val": l.product_uom_id.name or ''},

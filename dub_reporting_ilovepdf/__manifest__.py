@@ -43,7 +43,7 @@ Requirements:
         'wizard/ilovepdf_wizard_views.xml',
     ],
     'pre_init_hook': 'pre_init_hook',
-    'installable': True,
+    'installable': False,
     'auto_install': False,
     'application': False,
 }

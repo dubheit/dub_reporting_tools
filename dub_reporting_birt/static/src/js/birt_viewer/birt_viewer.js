@@ -1,20 +1,16 @@
 /** @odoo-module **/
 
-import {
-    Component,
-    onWillStart,
-    useExternalListener,
-    useRef,
-    useState,
-    useSubEnv,
-} from "@odoo/owl";
+import {Component, onWillStart, proxy, signal, useListener, useProps} from "@odoo/owl";
 import {browser} from "@web/core/browser/browser";
 import {download} from "@web/core/network/download";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
+import {url} from "@web/core/utils/urls";
 import {useSetupAction} from "@web/search/action_hook";
 import {Layout} from "@web/search/layout";
 import {getDefaultConfig} from "@web/views/view";
+import {useSubEnv} from "@web/owl2/utils";
+import {standardActionServiceProps} from "@web/webclient/actions/action_plugin";
 
 const PDFJS_VIEWER = "/web/static/lib/pdfjs/web/viewer.html";
 const STORAGE_KEY = "dub_reporting_birt.viewer";
@@ -46,7 +42,8 @@ function getViewerParams(params) {
 export class BirtViewer extends Component {
     static template = "dub_reporting_birt.BirtViewer";
     static components = {Layout};
-    static props = ["*"];
+    props = useProps({...standardActionServiceProps});
+    iframe = signal.ref();
 
     setup() {
         useSubEnv({config: {...getDefaultConfig(), ...this.env.config}});
@@ -58,7 +55,7 @@ export class BirtViewer extends Component {
         if (this.params?.name) {
             this.env.config.setDisplayName(this.params.name);
         }
-        this.state = useState({
+        this.state = proxy({
             format: this.params?.format || "pdf",
             resId: false,
             loading: true,
@@ -71,8 +68,7 @@ export class BirtViewer extends Component {
         });
         this.foldRows = [];
         this.folded = new Set();
-        this.iframe = useRef("iframe");
-        useExternalListener(window, "resize", () => this.applyZoom());
+        useListener(window, "resize", () => this.applyZoom());
         onWillStart(() => this.params && this.ensureWizard());
     }
 
@@ -81,11 +77,12 @@ export class BirtViewer extends Component {
     }
 
     get iframeSrc() {
-        const url = `${this.contentUrl}?fmt=${this.state.format}`;
+        // Absolute URL: pdf.js re-encodes a relative "file", query string included
+        const src = url(this.contentUrl, {fmt: this.state.format});
         if (this.state.format === "pdf") {
-            return `${PDFJS_VIEWER}?file=${encodeURIComponent(url)}#zoom=page-width`;
+            return `${PDFJS_VIEWER}?file=${encodeURIComponent(src)}#zoom=page-width`;
         }
-        return url;
+        return src;
     }
 
     /**
@@ -134,7 +131,7 @@ export class BirtViewer extends Component {
         this.state.loading = false;
         this.applyZoom();
         // pdf.js: static document, no drilldown nor folding
-        const doc = this.state.format === "html" ? this.iframe.el?.contentDocument : null;
+        const doc = this.state.format === "html" ? this.iframe()?.contentDocument : null;
         doc?.addEventListener("click", (ev) => this.onReportClick(ev));
         this.setupFolding(doc);
     }
@@ -246,7 +243,7 @@ export class BirtViewer extends Component {
     }
 
     applyZoom() {
-        const doc = this.state.format === "html" && this.iframe.el?.contentDocument;
+        const doc = this.state.format === "html" && this.iframe()?.contentDocument;
         if (!doc?.body) {
             return;
         }

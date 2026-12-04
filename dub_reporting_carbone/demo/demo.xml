@@ -8,9 +8,8 @@
             <field name="model">res.partner</field>
             <field name="report_type">carbone</field>
             <field name="carbone_report_type">pdf</field>
-            <field name="carbone_template_file" type="base64" file="dub_reporting_carbone/demo/templates/partner_demo_report.odt"/>
+            <field name="carbone_template_file" type="bytes" file="dub_reporting_carbone/demo/templates/partner_demo_report.odt"/>
             <field name="report_name">demo_partner_i18n</field>
-            <field name="report_file">demo_partner_i18n</field>
             <field name="print_report_name">'Partner - %s' % (object.name or 'Draft')</field>
             <field name="carbone_json_data">{
     "name": object.name or '',
@@ -68,7 +67,6 @@
             <field name="carbone_report_type">pdf</field>
             <field name="carbone_converter">C</field>
             <field name="report_name">demo_partner_html</field>
-            <field name="report_file">demo_partner_html</field>
             <field name="print_report_name">'Contact Card - %s' % (object.name or 'Draft')</field>
             <field name="carbone_use_html_template">True</field>
             <field name="carbone_html_template"><![CDATA[
@@ -213,7 +211,7 @@
             <field name="carbone_json_data">{
     "name": object.name or '',
     "initials": ''.join([n[0].upper() for n in (object.name or 'N A').split()[:2]]),
-    "company": object.parent_id.name if object.parent_id else (object.company_name or ''),
+    "company": object.parent_id.name or '',
     "email": object.email or 'N/A',
     "phone": object.phone or object.mobile or 'N/A',
     "address": ', '.join(filter(None, [object.street, object.city, object.country_id.name if object.country_id else None])) or 'N/A',
@@ -229,9 +227,8 @@
             <field name="model">res.partner</field>
             <field name="report_type">carbone</field>
             <field name="carbone_report_type">pdf</field>
-            <field name="carbone_template_file" type="base64" file="dub_reporting_carbone/demo/templates/partner_demo_report.odt"/>
+            <field name="carbone_template_file" type="bytes" file="dub_reporting_carbone/demo/templates/partner_demo_report.odt"/>
             <field name="report_name">demo_partner_watermark</field>
-            <field name="report_file">demo_partner_watermark</field>
             <field name="print_report_name">'DRAFT - %s' % (object.name or 'Partner')</field>
             <field name="carbone_json_data">{
     "name": object.name or '',

@@ -13,7 +13,7 @@
         <field name="birt_template_mode">http</field>
         <field name="birt_endpoint">run2phase</field>
         <field name="birt_template_file"
-               type="base64"
+               type="bytes"
                file="dub_reporting_birt_demo/reports/templates/sales_by_customer.rptdesign"/>
         <field name="birt_template_filename">sales_by_customer.rptdesign</field>
     </record>

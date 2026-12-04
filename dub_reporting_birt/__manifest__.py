@@ -1,6 +1,6 @@
 {
     "name": "Reporting Tools - BIRT",
-    "version": "19.0.2.5.0",
+    "version": "19.0.2.6.0",
     "category": "Tools",
     "summary": "Eclipse BIRT reporting engine integration",
     "author": "Dubhe Srls",
@@ -17,6 +17,7 @@ Features:
 * BIRT server renders reports in PDF (or other formats)
 * On-screen viewer for wizard reports (HTML preview / PDF, edit parameters)
 * JDBC connection string and format version management
+* Renders in the language and with the number and date formats of the user
 * Supports HTTP template mode (Odoo serves templates to BIRT container)
 
 Requirements:

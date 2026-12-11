@@ -4,16 +4,32 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0-20261015\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-28 00:00+0000\n"
-"PO-Revision-Date: 2026-03-28 00:00+0000\n"
+"POT-Creation-Date: 2026-12-04 10:33+0000\n"
+"PO-Revision-Date: 2026-12-04 10:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Language: it_IT\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dub_reporting_carbone_demo
+#: model:ir.actions.report,print_report_name:dub_reporting_carbone_demo.report_invoice_simple_carbone
+msgid "'Invoice - %s' % (object.name or 'Draft')"
+msgstr ""
+
+#. module: dub_reporting_carbone_demo
+#: model:ir.actions.report,print_report_name:dub_reporting_carbone_demo.report_quote_datasheet_carbone
+#: model:ir.actions.report,print_report_name:dub_reporting_carbone_demo.report_quote_sections_carbone
+msgid "'Quote - %s' % (object.name or 'Draft')"
+msgstr ""
+
+#. module: dub_reporting_carbone_demo
+#: model:carbone.translation,value:dub_reporting_carbone_demo.trans_date_label
+msgid "Date"
+msgstr "Data"
 
 #. module: dub_reporting_carbone_demo
 #: model:carbone.translation,value:dub_reporting_carbone_demo.trans_invoice_title
@@ -21,9 +37,9 @@ msgid "Invoice"
 msgstr "Fattura"
 
 #. module: dub_reporting_carbone_demo
-#: model:carbone.translation,value:dub_reporting_carbone_demo.trans_date_label
-msgid "Date"
-msgstr "Data"
+#: model:ir.actions.report,name:dub_reporting_carbone_demo.report_invoice_simple_carbone
+msgid "Invoice Simple (Carbone Demo)"
+msgstr "Fattura semplice (Demo Carbone)"
 
 #. module: dub_reporting_carbone_demo
 #: model:carbone.translation,value:dub_reporting_carbone_demo.trans_product_label
@@ -36,11 +52,21 @@ msgid "Quantity"
 msgstr "Quantità"
 
 #. module: dub_reporting_carbone_demo
-#: model:carbone.translation,value:dub_reporting_carbone_demo.trans_price_label
-msgid "Unit Price"
-msgstr "Prezzo Unitario"
+#: model:ir.actions.report,name:dub_reporting_carbone_demo.report_quote_sections_carbone
+msgid "Quote by Section (Carbone Demo)"
+msgstr "Preventivo per sezione (Demo Carbone)"
+
+#. module: dub_reporting_carbone_demo
+#: model:ir.actions.report,name:dub_reporting_carbone_demo.report_quote_datasheet_carbone
+msgid "Quote with Datasheet (Carbone Demo)"
+msgstr "Preventivo con scheda tecnica (Demo Carbone)"
 
 #. module: dub_reporting_carbone_demo
 #: model:carbone.translation,value:dub_reporting_carbone_demo.trans_total_label
 msgid "Total"
 msgstr "Totale"
+
+#. module: dub_reporting_carbone_demo
+#: model:carbone.translation,value:dub_reporting_carbone_demo.trans_price_label
+msgid "Unit Price"
+msgstr "Prezzo Unitario"

@@ -29,13 +29,10 @@ class CarboneTranslation(models.Model):
         help="Translated text. Use the translation icon to add other languages.",
     )
 
-    _sql_constraints = [
-        (
-            "unique_key_per_report",
-            "unique(report_id, key)",
-            "Translation key must be unique per report.",
-        ),
-    ]
+    _unique_key_per_report = models.Constraint(
+        "unique(report_id, key)",
+        "Translation key must be unique per report.",
+    )
 
     @api.model
     def get_translations_for_report(self, report_id, lang_codes=None):

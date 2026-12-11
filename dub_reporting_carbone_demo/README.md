@@ -12,10 +12,12 @@ the Carbone reporting engine on real Odoo models.
 |---|---|---|
 | Invoice Simple | `account.move` | Clean, modern invoice layout |
 | Quote with Datasheet | `sale.order` | Quotation + product datasheet composition |
+| Quote by Section | `sale.order` | HTML template with the subtotal of each section |
 
-Both templates come from Carbone's official
+The first two templates come from Carbone's official
 [examples catalogue](https://carbone.io/examples/), adapted to Odoo's data
-model.
+model. *Quote by Section* uses `section_subtotal()` in its data expression;
+with demo data, a quotation with sections and a subsection shows it.
 
 ## Quick start
 

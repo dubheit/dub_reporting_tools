@@ -111,4 +111,80 @@
         <field name="binding_type">report</field>
     </record>
 
+
+    <!-- Quote by section: section_subtotal() gives the amount of each section -->
+    <record id="report_quote_sections_carbone" model="ir.actions.report">
+        <field name="name">Quote by Section (Carbone Demo)</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">carbone</field>
+        <field name="carbone_report_type">pdf</field>
+        <field name="carbone_converter">C</field>
+        <field name="report_name">carbone_demo_quote_sections</field>
+        <field name="print_report_name">'Quote - %s' % (object.name or 'Draft')</field>
+        <field name="carbone_use_html_template">True</field>
+        <field name="carbone_html_template"><![CDATA[<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+    body { font-family: Arial, sans-serif; font-size: 12px; color: #222222; margin: 30px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .partner { color: #666666; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; border-bottom: 2px solid #444444; padding: 6px; }
+    td { padding: 6px; border-bottom: 1px solid #dddddd; }
+    .num { text-align: right; white-space: nowrap; }
+    tfoot td { font-weight: bold; border-bottom: none; }
+</style>
+</head>
+<body>
+<h1>{d.name}</h1>
+<div class="partner">{d.partner}</div>
+<table>
+    <thead>
+        <tr>
+            <th>Description</th>
+            <th class="num">Quantity</th>
+            <th class="num">Unit Price</th>
+            <th class="num">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr style="{d.lines[i].type:ifEQ('line_section'):show('font-weight:bold;background:whitesmoke;'):ifEQ('line_subsection'):show('font-weight:bold;'):ifEQ('line_note'):show('font-style:italic;'):elseShow('')}">
+            <td>{d.lines[i].name}</td>
+            <td class="num"><span style="visibility:{d.lines[i].type:ifEQ('product'):show('visible'):elseShow('hidden')};">{d.lines[i].quantity:formatN(2)} {d.lines[i].uom}</span></td>
+            <td class="num"><span style="visibility:{d.lines[i].type:ifEQ('product'):show('visible'):elseShow('hidden')};">{d.lines[i].price_unit:formatN(2)}</span></td>
+            <td class="num"><span style="visibility:{d.lines[i].type:ifEQ('line_note'):show('hidden'):elseShow('visible')};">{d.lines[i].subtotal:formatN(2)} {d.currency}</span></td>
+        </tr>
+        <tr><td>{d.lines[i+1].name}</td></tr>
+    </tbody>
+    <tfoot>
+        <tr><td colspan="3">Untaxed Amount</td><td class="num">{d.amount_untaxed:formatN(2)} {d.currency}</td></tr>
+        <tr><td colspan="3">Total</td><td class="num">{d.amount_total:formatN(2)} {d.currency}</td></tr>
+    </tfoot>
+</table>
+</body>
+</html>
+]]></field>
+        <field name="carbone_json_data">{
+    "name": object.name,
+    "partner": object.partner_id.display_name,
+    "currency": object.currency_id.symbol,
+    "lines": [{
+        "name": l.name,
+        "type": l.display_type or 'product',
+        "quantity": l.product_uom_qty,
+        "uom": l.product_uom_id.name or '',
+        "price_unit": l.price_unit,
+        "subtotal": section_subtotal(l),
+    } for l in object.order_line],
+    "amount_untaxed": object.amount_untaxed,
+    "amount_total": object.amount_total,
+}
+        </field>
+        <field name="carbone_lang">en-us</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
 </odoo>

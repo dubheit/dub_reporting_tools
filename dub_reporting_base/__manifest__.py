@@ -1,6 +1,6 @@
 {
     'name': 'Reporting Base',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.1.0',
     'category': 'Technical',
     'summary': 'Base module for external reporting engines integration',
     'description': """

@@ -29,7 +29,9 @@ The service account never reaches the browser.
   GUEST_TOKEN_JWT_SECRET = "<random secret>"
   ```
 
-- A service account with the `can_grant_guest_token` permission.
+- A service account with the `can_grant_guest_token` permission and
+  `can read on SecurityRestApi`, needed to get the CSRF token the writes
+  ask for.
 - On each dashboard: *Embed dashboard*, then copy the embedded ID. Add the
   Odoo URL to the allowed domains.
 - The Superset URL must be reachable by the browser and allow being
@@ -84,7 +86,9 @@ dataset to the Odoo model it reads: *Send Labels* writes the field labels,
 in the chosen language, on the columns named like a field of the model. The
 other columns are left untouched.
 
-The service account needs write access to the dataset.
+The service account needs write access to the dataset and must be one of
+its owners: Superset lets only the owners and the administrators change a
+dataset.
 
 ## Third-party code
 

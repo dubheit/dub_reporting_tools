@@ -50,7 +50,10 @@ class ResCompany(models.Model):
             ))
         base_url = company.superset_url.rstrip("/")
         try:
-            login = requests.request(
+            # One session for all the calls: the CSRF token is bound to
+            # the session cookie Superset sets when it hands it out.
+            session = requests.Session()
+            login = session.request(
                 "POST",
                 base_url + "/api/v1/security/login",
                 json={
@@ -65,9 +68,23 @@ class ResCompany(models.Model):
             headers = {
                 "Authorization": "Bearer %s" % login.json()["access_token"],
             }
+            if any(method != "GET" for method, _path, _payload in calls):
+                # Superset refuses the writes without a CSRF token, unless
+                # the protection is turned off or the endpoint is exempt.
+                csrf = session.request(
+                    "GET",
+                    base_url + "/api/v1/security/csrf_token/",
+                    headers=headers,
+                    timeout=TIMEOUT,
+                )
+                csrf.raise_for_status()
+                headers = dict(
+                    headers,
+                    **{"X-CSRFToken": csrf.json()["result"], "Referer": base_url},
+                )
             body = None
             for method, path, payload in calls:
-                response = requests.request(
+                response = session.request(
                     method,
                     base_url + path,
                     headers=headers,

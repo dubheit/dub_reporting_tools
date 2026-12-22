@@ -2,7 +2,7 @@ from unittest.mock import MagicMock, patch
 
 from odoo.tests import TransactionCase, tagged
 
-REQUESTS = "odoo.addons.dub_reporting_superset.models.res_company.requests.request"
+REQUESTS = "odoo.addons.dub_reporting_superset.models.res_company.requests.Session.request"
 
 
 @tagged("post_install", "-at_install")
@@ -38,11 +38,12 @@ class TestSupersetDataset(TransactionCase):
         login = {"access_token": "service-token"}
         responses = [
             self._response(login), self._response({"result": {"columns": columns}}),
-            self._response(login), self._response({"id": 12}),
+            self._response(login), self._response({"result": "csrf-token"}),
+            self._response({"id": 12}),
         ]
         with patch(REQUESTS, side_effect=responses) as request:
             self.dataset.action_sync_labels()
-        read, write = request.call_args_list[1], request.call_args_list[3]
+        read, write = request.call_args_list[1], request.call_args_list[4]
         self.assertEqual(read.args, ("GET", "http://superset.test:8088/api/v1/dataset/12"))
         self.assertEqual(write.args, ("PUT", "http://superset.test:8088/api/v1/dataset/12"))
         label = self.env["res.partner"].fields_get(["vat"])["vat"]["string"]

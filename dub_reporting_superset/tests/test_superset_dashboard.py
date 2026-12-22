@@ -7,7 +7,7 @@ from odoo.fields import Command
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
 
-REQUESTS = "odoo.addons.dub_reporting_superset.models.res_company.requests.request"
+REQUESTS = "odoo.addons.dub_reporting_superset.models.res_company.requests.Session.request"
 
 
 @tagged("post_install", "-at_install")
@@ -46,27 +46,35 @@ class TestSupersetDashboard(TransactionCase):
         })
 
     def _superset(self, token="guest-token"):
-        """Fake Superset: the first call is the login, the second one the
+        """Fake Superset: the calls are the login, the CSRF token and the
         guest token request."""
         login = MagicMock()
         login.json.return_value = {"access_token": "service-token"}
+        csrf = MagicMock()
+        csrf.json.return_value = {"result": "csrf-token"}
         guest = MagicMock()
         guest.json.return_value = {"token": token}
-        return patch(REQUESTS, side_effect=[login, guest])
+        return patch(REQUESTS, side_effect=[login, csrf, guest])
 
     def test_guest_token_is_limited_to_dashboard_and_user(self):
         dashboard = self.dashboard.with_user(self.reader)
         with self._superset() as post:
             token = dashboard.get_guest_token()
         self.assertEqual(token, "guest-token")
-        login_call, guest_call = post.call_args_list
+        login_call, csrf_call, guest_call = post.call_args_list
         self.assertEqual(
             login_call.args[1], "http://superset.test:8088/api/v1/security/login"
         )
         self.assertEqual(login_call.kwargs["json"]["username"], "service")
         self.assertEqual(
-            guest_call.kwargs["headers"], {"Authorization": "Bearer service-token"}
+            csrf_call.args,
+            ("GET", "http://superset.test:8088/api/v1/security/csrf_token/"),
         )
+        self.assertEqual(guest_call.kwargs["headers"], {
+            "Authorization": "Bearer service-token",
+            "X-CSRFToken": "csrf-token",
+            "Referer": "http://superset.test:8088",
+        })
         payload = guest_call.kwargs["json"]
         self.assertEqual(
             payload["resources"],
@@ -87,7 +95,7 @@ class TestSupersetDashboard(TransactionCase):
         self.dashboard.rule_ids[1].clause = "login = {user_login}"
         with self._superset() as post:
             self.dashboard.with_user(self.reader).get_guest_token()
-        rls = post.call_args_list[1].kwargs["json"]["rls"]
+        rls = post.call_args_list[2].kwargs["json"]["rls"]
         self.assertEqual(rls[1]["clause"], "login = 'o''reader'")
 
     def test_user_outside_the_groups_gets_nothing(self):

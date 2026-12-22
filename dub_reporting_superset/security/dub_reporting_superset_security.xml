@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="dub_superset_dashboard_rule_company" model="ir.rule">
+        <field name="name">Superset dashboard: multi-company</field>
+        <field name="model_id" ref="model_dub_superset_dashboard"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="dub_superset_dashboard_rule_user" model="ir.rule">
+        <field name="name">Superset dashboard: own groups</field>
+        <field name="model_id" ref="model_dub_superset_dashboard"/>
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('group_ids', '=', False), ('group_ids', 'in', user.groups_id.ids)]</field>
+    </record>
+
+    <record id="dub_superset_dashboard_rule_system" model="ir.rule">
+        <field name="name">Superset dashboard: all for administrators</field>
+        <field name="model_id" ref="model_dub_superset_dashboard"/>
+        <field name="groups" eval="[Command.link(ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="dub_superset_dataset_rule_company" model="ir.rule">
+        <field name="name">Superset dataset: multi-company</field>
+        <field name="model_id" ref="model_dub_superset_dataset"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

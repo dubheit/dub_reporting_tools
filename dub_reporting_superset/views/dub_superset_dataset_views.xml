@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dub_superset_dataset_view_form" model="ir.ui.view">
+        <field name="name">dub.superset.dataset.view.form</field>
+        <field name="model">dub.superset.dataset</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_sync_labels" type="object"
+                            string="Send Labels" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived"
+                            bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Invoice analysis"/></h1>
+                    </div>
+                    <group>
+                        <group name="superset" string="Superset">
+                            <field name="dataset"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group name="labels" string="Labels">
+                            <field name="model_id"/>
+                            <field name="lang"/>
+                            <field name="last_sync"/>
+                            <field name="synced_columns" invisible="not last_sync"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dub_superset_dataset_view_list" model="ir.ui.view">
+        <field name="name">dub.superset.dataset.view.list</field>
+        <field name="model">dub.superset.dataset</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="dataset"/>
+                <field name="model_id"/>
+                <field name="lang"/>
+                <field name="last_sync"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dub_superset_dataset_action" model="ir.actions.act_window">
+        <field name="name">Superset Datasets</field>
+        <field name="res_model">dub.superset.dataset</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a Superset dataset
+            </p>
+            <p>
+                Link a dataset to the Odoo model it reads, then send the
+                field labels to Superset.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="dub_superset_dataset_menu"
+              name="Superset Datasets"
+              parent="base.reporting_menuitem"
+              action="dub_superset_dataset_action"
+              groups="base.group_system"
+              sequence="91"/>
+</odoo>

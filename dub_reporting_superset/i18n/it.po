@@ -1,0 +1,471 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dub_reporting_superset
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e-20260926\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 11:16+0000\n"
+"PO-Revision-Date: 2026-12-22 11:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid "Access"
+msgstr "Accesso"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__action_id
+msgid "Action"
+msgstr "Azione"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__active
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__active
+msgid "Active"
+msgstr "Attivo"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Apache Superset"
+msgstr "Apache Superset"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_search
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dataset_view_form
+msgid "Archived"
+msgstr "In archivio"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__clause
+msgid "Clause"
+msgstr "Condizione"
+
+#. module: dub_reporting_superset
+#: model:ir.model,name:dub_reporting_superset.model_res_company
+msgid "Companies"
+msgstr "Aziende"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__company_id
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__company_id
+msgid "Company"
+msgstr "Azienda"
+
+#. module: dub_reporting_superset
+#: model:ir.model,name:dub_reporting_superset.model_res_config_settings
+msgid "Config Settings"
+msgstr "Impostazioni di configurazione"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid "Create Menu"
+msgstr "Crea menù"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__create_uid
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__create_uid
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__create_uid
+msgid "Created by"
+msgstr "Creato da"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__create_date
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__create_date
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__create_date
+msgid "Created on"
+msgstr "Data creazione"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__dashboard_id
+msgid "Dashboard"
+msgstr "Dashboard"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Dashboards"
+msgstr "Dashboard"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid "Display"
+msgstr "Visualizzazione"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__display_name
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__display_name
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__display_name
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__embed_uuid
+msgid "Embedded ID"
+msgstr "ID di incorporamento"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.actions.act_window,help:dub_reporting_superset.dub_superset_dashboard_action
+msgid ""
+"Enable embedding on the dashboard in Superset and paste\n"
+"                its embedded ID here."
+msgstr ""
+"Attivare l'incorporamento della dashboard in Superset e incollare qui\n"
+"                il suo ID di incorporamento."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__expand_filters
+msgid "Expand Filters"
+msgstr "Filtri aperti"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__group_ids
+msgid "Groups"
+msgstr "Gruppi"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_dub_superset_dashboard__group_ids
+msgid ""
+"Groups allowed to open the dashboard. Leave empty to allow every internal "
+"user."
+msgstr ""
+"Gruppi che possono aprire la dashboard. Lasciare vuoto per consentirla a "
+"tutti gli utenti interni."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__hide_chart_controls
+msgid "Hide Chart Controls"
+msgstr "Nascondi i comandi dei grafici"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__hide_tabs
+msgid "Hide Tabs"
+msgstr "Nascondi le schede"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__hide_title
+msgid "Hide Title"
+msgstr "Nascondi il titolo"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__id
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__id
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__id
+msgid "ID"
+msgstr "ID"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_dub_superset_dashboard__embed_uuid
+msgid "ID shown by Superset in the \"Embed dashboard\" dialog."
+msgstr "ID mostrato da Superset nella finestra \"Embed dashboard\"."
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dataset_view_form
+msgid "Labels"
+msgstr "Etichette"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__lang
+msgid "Language"
+msgstr "Lingua"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_dub_superset_dataset__lang
+msgid "Language of the labels sent to Superset."
+msgstr "Lingua delle etichette inviate a Superset."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__last_sync
+msgid "Last Synchronization"
+msgstr "Ultima sincronizzazione"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__write_uid
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__write_uid
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__write_uid
+msgid "Last Updated by"
+msgstr "Ultimo aggiornamento di"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__write_date
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__write_date
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__write_date
+msgid "Last Updated on"
+msgstr "Ultimo aggiornamento il"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.actions.act_window,help:dub_reporting_superset.dub_superset_dataset_action
+msgid ""
+"Link a dataset to the Odoo model it reads, then send the\n"
+"                field labels to Superset."
+msgstr ""
+"Collegare un dataset al modello Odoo che legge, poi inviare\n"
+"                le etichette dei campi a Superset."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__menu_id
+msgid "Menu"
+msgstr "Menù"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__model_id
+msgid "Model"
+msgstr "Modello"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__name
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_dub_superset_dashboard_rule__dataset
+msgid ""
+"Numeric ID of the Superset dataset the clause applies to. Leave at 0 to "
+"apply it to every dataset of the dashboard."
+msgstr ""
+"ID numerico del dataset Superset a cui si applica la condizione. Lasciare 0 "
+"per applicarla a tutti i dataset della dashboard."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_dub_superset_dataset__dataset
+msgid "Numeric ID of the dataset in Superset."
+msgstr "ID numerico del dataset in Superset."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_dub_superset_dataset__model_id
+msgid ""
+"Odoo model the dataset reads. The columns named like one of its fields take "
+"the label of the field."
+msgstr ""
+"Modello Odoo letto dal dataset. Le colonne con il nome di un suo campo "
+"prendono l'etichetta del campo."
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_list
+msgid "Open"
+msgstr "Apri"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__parent_menu_id
+msgid "Parent Menu"
+msgstr "Menù padre"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Password"
+msgstr "Password"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid ""
+"Placeholders: {user_id}, {user_login}, {partner_id},\n"
+"                                {company_id}, {company_ids}, {lang}. They are replaced\n"
+"                                with the values of the user who opens the dashboard."
+msgstr ""
+"Segnaposto: {user_id}, {user_login}, {partner_id},\n"
+"                                {company_id}, {company_ids}, {lang}. Sono sostituiti\n"
+"                                con i valori dell'utente che apre la dashboard."
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Public URL"
+msgstr "URL pubblico"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.actions.act_window,help:dub_reporting_superset.dub_superset_dashboard_action
+msgid "Register a Superset dashboard"
+msgstr "Registra una dashboard di Superset"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.actions.act_window,help:dub_reporting_superset.dub_superset_dataset_action
+msgid "Register a Superset dataset"
+msgstr "Registra un dataset di Superset"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid "Remove Menu"
+msgstr "Rimuovi menù"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__rule_ids
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid "Row Level Security"
+msgstr "Filtro dei dati per utente"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_dub_superset_dashboard_rule__clause
+msgid ""
+"SQL condition added to the queries of the dashboard, e.g. company_id IN "
+"({company_ids}) or salesman_id = {user_id}. The placeholders are replaced "
+"with SQL literals computed for the user who opens the dashboard."
+msgstr ""
+"Condizione SQL aggiunta alle interrogazioni della dashboard, es. company_id "
+"IN ({company_ids}) oppure salesman_id = {user_id}. I segnaposto sono "
+"sostituiti con valori SQL calcolati per l'utente che apre la dashboard."
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dataset_view_form
+msgid "Send Labels"
+msgstr "Invia etichette"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__sequence
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__sequence
+msgid "Sequence"
+msgstr "Sequenza"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Server URL"
+msgstr "URL del server"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid ""
+"Service account used by Odoo to request guest tokens. It needs the "
+"can_grant_guest_token permission in Superset."
+msgstr ""
+"Utente di servizio con cui Odoo chiede i token ospite. In Superset deve "
+"avere il permesso can_grant_guest_token."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard__show_filters
+msgid "Show Filters"
+msgstr "Mostra i filtri"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dataset_view_form
+msgid "Superset"
+msgstr "Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model,name:dub_reporting_superset.model_dub_superset_dashboard
+msgid "Superset Dashboard"
+msgstr "Dashboard Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model,name:dub_reporting_superset.model_dub_superset_dashboard_rule
+msgid "Superset Dashboard Row Level Security Rule"
+msgstr "Regola di filtro dei dati della dashboard Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.actions.act_window,name:dub_reporting_superset.dub_superset_dashboard_action
+#: model:ir.ui.menu,name:dub_reporting_superset.dub_superset_dashboard_menu
+msgid "Superset Dashboards"
+msgstr "Dashboard Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model,name:dub_reporting_superset.model_dub_superset_dataset
+msgid "Superset Dataset"
+msgstr "Dataset Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dashboard_rule__dataset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__dataset
+msgid "Superset Dataset ID"
+msgstr "ID del dataset Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.actions.act_window,name:dub_reporting_superset.dub_superset_dataset_action
+#: model:ir.ui.menu,name:dub_reporting_superset.dub_superset_dataset_menu
+msgid "Superset Datasets"
+msgstr "Dataset Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_company__superset_password
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_config_settings__superset_password
+msgid "Superset Password"
+msgstr "Password di Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_company__superset_public_url
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_config_settings__superset_public_url
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Superset Public URL"
+msgstr "URL pubblico di Superset"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Superset Server"
+msgstr "Server Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_company__superset_url
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_config_settings__superset_url
+msgid "Superset Server URL"
+msgstr "URL del server Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_company__superset_username
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_res_config_settings__superset_username
+msgid "Superset Username"
+msgstr "Utente di Superset"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_res_company__superset_username
+#: model:ir.model.fields,help:dub_reporting_superset.field_res_config_settings__superset_username
+msgid "Superset account allowed to grant guest tokens."
+msgstr "Utente di Superset autorizzato a rilasciare i token ospite."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,field_description:dub_reporting_superset.field_dub_superset_dataset__synced_columns
+msgid "Synced Columns"
+msgstr "Colonne sincronizzate"
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_res_company__superset_url
+#: model:ir.model.fields,help:dub_reporting_superset.field_res_config_settings__superset_url
+msgid ""
+"URL used by the Odoo server to reach Superset (e.g. http://superset:8088)."
+msgstr ""
+"URL con cui il server Odoo raggiunge Superset (es. http://superset:8088)."
+
+#. module: dub_reporting_superset
+#: model:ir.model.fields,help:dub_reporting_superset.field_res_company__superset_public_url
+#: model:ir.model.fields,help:dub_reporting_superset.field_res_config_settings__superset_public_url
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid ""
+"URL used by the browser to load the dashboards. Leave empty when it is the "
+"same as the server URL."
+msgstr ""
+"URL con cui il browser carica le dashboard. Lasciare vuoto se coincide con "
+"l'URL del server."
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "Username"
+msgstr "Utente"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid "company_id IN ({company_ids})"
+msgstr "company_id IN ({company_ids})"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dataset_view_form
+msgid "e.g. Invoice analysis"
+msgstr "es. Analisi fatture"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.dub_superset_dashboard_view_form
+msgid "e.g. Sales Overview"
+msgstr "es. Andamento vendite"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "http://superset:8088"
+msgstr "http://superset:8088"
+
+#. module: dub_reporting_superset
+#: model_terms:ir.ui.view,arch_db:dub_reporting_superset.res_config_settings_view_form
+msgid "https://superset.example.com"
+msgstr "https://superset.example.com"

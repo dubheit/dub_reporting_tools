@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dub_superset_dashboard_view_form" model="ir.ui.view">
+        <field name="name">dub.superset.dashboard.view.form</field>
+        <field name="model">dub.superset.dashboard</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Open"
+                            class="btn-primary"/>
+                    <button name="action_create_menu" type="object"
+                            string="Create Menu" invisible="menu_id"/>
+                    <button name="action_remove_menu" type="object"
+                            string="Remove Menu" invisible="not menu_id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived"
+                            bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Sales Overview"/></h1>
+                    </div>
+                    <group>
+                        <group name="superset" string="Superset">
+                            <field name="embed_uuid"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group name="access" string="Access">
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="parent_menu_id" readonly="menu_id"/>
+                            <field name="menu_id"/>
+                        </group>
+                        <group name="display" string="Display">
+                            <field name="hide_title"/>
+                            <field name="hide_tabs"/>
+                            <field name="hide_chart_controls"/>
+                            <field name="show_filters"/>
+                            <field name="expand_filters" invisible="not show_filters"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="rules" string="Row Level Security">
+                            <field name="rule_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="dataset"/>
+                                    <field name="clause"
+                                           placeholder="company_id IN ({company_ids})"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                Placeholders: {user_id}, {user_login}, {partner_id},
+                                {company_id}, {company_ids}, {lang}. They are replaced
+                                with the values of the user who opens the dashboard.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dub_superset_dashboard_view_list" model="ir.ui.view">
+        <field name="name">dub.superset.dashboard.view.list</field>
+        <field name="model">dub.superset.dashboard</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="embed_uuid" optional="hide"/>
+                <field name="group_ids" widget="many2many_tags"/>
+                <field name="menu_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <button name="action_open" type="object" string="Open"
+                        icon="fa-external-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="dub_superset_dashboard_view_search" model="ir.ui.view">
+        <field name="name">dub.superset.dashboard.view.search</field>
+        <field name="model">dub.superset.dashboard</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="dub_superset_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Superset Dashboards</field>
+        <field name="res_model">dub.superset.dashboard</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a Superset dashboard
+            </p>
+            <p>
+                Enable embedding on the dashboard in Superset and paste
+                its embedded ID here.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="dub_superset_dashboard_menu"
+              name="Superset Dashboards"
+              parent="base.reporting_menuitem"
+              action="dub_superset_dashboard_action"
+              groups="base.group_system"
+              sequence="90"/>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.dub.reporting.superset</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="dub_reporting_base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='reporting_tools']" position="inside">
+                <block title="Apache Superset" name="superset_settings_block">
+                    <setting string="Superset Server" id="superset_server_settings"
+                             help="Service account used by Odoo to request guest tokens. It needs the can_grant_guest_token permission in Superset.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="superset_url" string="Server URL" class="col-3 o_light_label"/>
+                                <field name="superset_url" placeholder="http://superset:8088"/>
+                            </div>
+                            <div class="row">
+                                <label for="superset_username" string="Username" class="col-3 o_light_label"/>
+                                <field name="superset_username"/>
+                            </div>
+                            <div class="row">
+                                <label for="superset_password" string="Password" class="col-3 o_light_label"/>
+                                <field name="superset_password" password="True"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Superset Public URL" id="superset_public_url_settings"
+                             help="URL used by the browser to load the dashboards. Leave empty when it is the same as the server URL.">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="superset_public_url" string="Public URL" class="col-3 o_light_label"/>
+                                <field name="superset_public_url" placeholder="https://superset.example.com"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="%(dub_superset_dashboard_action)d" type="action"
+                                        string="Dashboards" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

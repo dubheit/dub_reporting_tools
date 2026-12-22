@@ -1,0 +1,5 @@
+Apache Superset Embedded SDK
+Package: @superset-ui/embedded-sdk 0.4.0 (file bundle/index.js, as published on npm)
+Source: https://github.com/apache/superset/tree/master/superset-embedded-sdk
+License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+Upstream publishes the browser bundle minified only; the readable sources are in the repository above.

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dub_superset_dashboard_user,dub.superset.dashboard user,model_dub_superset_dashboard,base.group_user,1,0,0,0
+access_dub_superset_dashboard_system,dub.superset.dashboard system,model_dub_superset_dashboard,base.group_system,1,1,1,1
+access_dub_superset_dashboard_rule_system,dub.superset.dashboard.rule system,model_dub_superset_dashboard_rule,base.group_system,1,1,1,1
+access_dub_superset_dataset_system,dub.superset.dataset system,model_dub_superset_dataset,base.group_system,1,1,1,1

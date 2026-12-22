@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dub_reporting_superset.SupersetDashboard">
+        <div class="o_action o_dub_reporting_superset_dashboard d-flex flex-column h-100">
+            <div t-if="state.error" class="alert alert-warning m-3" role="alert" t-esc="state.error"/>
+            <div t-ref="mount" class="o_dub_reporting_superset_mount flex-grow-1"/>
+        </div>
+    </t>
+</templates>
